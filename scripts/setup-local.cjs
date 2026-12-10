@@ -23,5 +23,6 @@ try {
       run(['--max-old-space-size=768', 'node_modules/next/dist/bin/next', 'build', '--webpack'], ROOT);
     }
     console.log('Setup complete. Open Docker Desktop, then run npm run start:local (or Start-Mahaseel.cmd on Windows).');
+    console.log('After startup, optional demo accounts/products: npm run demo:seed (or Demo-Mahaseel.cmd).');
   }
 } catch (error) { console.error(error.message); process.exitCode = 1; }

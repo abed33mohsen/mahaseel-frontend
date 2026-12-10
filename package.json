@@ -10,7 +10,8 @@
     "test": "node --test tests/*.test.mjs",
     "setup": "node scripts/setup-local.cjs",
     "start:local": "node scripts/run-local.cjs",
-    "stop:local": "node scripts/stop-local.cjs"
+    "stop:local": "node scripts/stop-local.cjs",
+    "demo:seed": "node scripts/seed-demo.cjs"
   },
   "dependencies": {
     "@fontsource/tajawal": "^5.3.1",

@@ -75,3 +75,5 @@ next-env.d.ts
 !/scripts/run-local.cjs
 !/scripts/start-services.cjs
 !/scripts/stop-local.cjs
+!/scripts/demo-data.cjs
+!/scripts/seed-demo.cjs
