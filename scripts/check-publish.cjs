@@ -1,5 +1,5 @@
-﻿const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
-const root=path.resolve(__dirname,'..'),backend=process.env.MAHASEEL_BACKEND_ROOT||'D:/mahaseel-master';
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..'),backend=require('./local-config.cjs').resolveBackend(root);
 const repos=[root,backend],privateValues=new Set();
 function collect(value,key=''){if(value&&typeof value==='object'){for(const[k,v]of Object.entries(value))collect(v,k)}else if(typeof value==='string'&&/password|secret|token|email/i.test(key)&&value.length>=8&&!value.includes('localhost')&&!value.includes('127.0.0.1'))privateValues.add(value)}
 for(const repo of repos){for(const name of fs.readdirSync(repo).filter(n=>n.startsWith('.env')&&!n.endsWith('.example'))){const file=path.join(repo,name);if(!fs.statSync(file).isFile())continue;const text=fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'');try{collect(JSON.parse(text))}catch{for(const line of text.split(/\r?\n/)){const m=line.match(/^([A-Z_]+)=(.*)$/);if(m)collect(m[2].replace(/^['"]|['"]$/g,''),m[1])}}}}

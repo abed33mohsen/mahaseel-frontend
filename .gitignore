@@ -70,3 +70,8 @@ next-env.d.ts
 /playwright-report/
 !.env.infrastructure.example
 /uploads/
+!/scripts/local-config.cjs
+!/scripts/setup-local.cjs
+!/scripts/run-local.cjs
+!/scripts/start-services.cjs
+!/scripts/stop-local.cjs
