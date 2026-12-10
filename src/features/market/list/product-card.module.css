@@ -1,0 +1,39 @@
+﻿.card { position: relative; height: 100%; min-width: 0; animation: arrive 800ms cubic-bezier(.2,.8,.2,1) var(--card-delay,0ms) both; }
+.link { display: flex; flex-direction: column; height: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 27px; background: var(--surface); box-shadow: 0 3px 12px #190b2e03; transition: transform 550ms cubic-bezier(.2,.8,.2,1), border-color 500ms, box-shadow 550ms; }
+.link:focus-visible { outline-offset: 5px; }
+.imageWrap { position: relative; aspect-ratio: 4/3; margin: 9px 9px 0; border-radius: 19px; overflow: hidden; isolation: isolate; background: var(--grove-soft); }
+.imageWrap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg,#13091b15,transparent 45%,#13091b35); pointer-events: none; }
+.imageWrap::before { content: ''; position: absolute; z-index: 1; inset: -60%; background: linear-gradient(110deg,transparent 35%,#fff2 50%,transparent 65%); transform: translateX(-80%) rotate(-12deg); pointer-events: none; }
+.image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1000ms cubic-bezier(.2,.7,.2,1), filter 800ms; }
+.saleBadge { position: absolute; z-index: 2; top: 12px; inset-inline-start: 12px; display: inline-flex; gap: 6px; align-items: center; padding: 7px 11px; border: 1px solid #fff3; border-radius: 12px; background: #1d122ccc; backdrop-filter: blur(10px); color: #fff; font-size: 11px; font-weight: 700; }
+.saleBadge[data-auction=true] { background: #871d50dc; }
+.stock { position: absolute; z-index: 2; bottom: 12px; inset-inline-start: 12px; display: inline-flex; gap: 5px; align-items: center; padding: 5px 9px; border: 1px solid #fff3; border-radius: 9px; background: #fffdf6ed; color: #372a43; font-size: 11px; font-weight: 500; backdrop-filter: blur(10px); }
+.body { display: flex; flex: 1; flex-direction: column; padding: 20px 20px 16px; }
+.name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 19px; font-weight: 700; line-height: 1.6; color: var(--ink); transition: color 450ms; }
+.priceRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-block: 17px 13px; }
+.action { display: grid; place-items: center; flex-shrink: 0; width: 43px; height: 43px; border: 1px solid var(--line); border-radius: 15px; color: var(--grove); background: var(--paper); transition: color 500ms, background 500ms, border-color 500ms; }
+.action svg { transition: translate 550ms cubic-bezier(.2,.8,.2,1); }
+.details { display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; transition: color 500ms; }
+.detailLine { width: 22px; height: 1px; background: var(--grove); opacity: .4; transition: width 600ms cubic-bezier(.2,.8,.2,1), opacity 600ms; }
+.favorite { position: absolute; z-index: 3; inset-inline-end: 21px; top: 21px; transition: translate 550ms cubic-bezier(.2,.8,.2,1); }
+.favorite button { border-color: #ffffff50; background: #fffdf6ed; color: #62516e; backdrop-filter: blur(10px); }
+.favorite button[aria-pressed=true] { color: var(--pomegranate); }
+@media (hover: hover) and (pointer: fine) {
+    .card:hover .link,.card:focus-within .link { transform: translateY(-7px); border-color: color-mix(in srgb,var(--grove) 48%,var(--line)); box-shadow: 0 18px 36px -18px color-mix(in srgb,var(--grove) 32%,transparent); }
+    .card:hover .favorite,.card:focus-within .favorite { translate: 0 -7px; }
+    .card:hover .image,.card:focus-within .image { transform: scale(1.065); filter: saturate(1.06); }
+    .card:hover .imageWrap::before { transform: translateX(80%) rotate(-12deg); transition: transform 1300ms ease; }
+    .card:hover .name,.card:focus-within .name { color: var(--grove); }
+    .card:hover .action,.card:focus-within .action { border-color: var(--grove); background: var(--grove); color: var(--on-solid); }
+    .card:hover .action svg { translate: -2px -2px; }
+    .card:hover .details { color: var(--grove); }
+    .card:hover .detailLine { width: 42px; opacity: .75; }
+}
+@keyframes arrive { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .card { animation: none; }
+    .link,.image,.name,.action,.action svg,.details,.detailLine,.favorite,.imageWrap::before { transition: none !important; }
+    .card:hover .link,.card:focus-within .link,.card:hover .image,.card:focus-within .image { transform: none; }
+    .card:hover .favorite,.card:focus-within .favorite,.card:hover .action svg { translate: none; }
+    .imageWrap::before { display: none; }
+}

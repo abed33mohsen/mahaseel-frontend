@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Shared palette: violet primary, lavender surfaces, rose alerts, amber pending states. */
+:root {
+  --paper: #f7f5fc;
+  --surface: #ffffff;
+  --ink: #241735;
+  --muted: #6b607d;
+  --line: #ddd6eb;
+  --grove: #5b21b6;
+  --grove-soft: #ede5fa;
+  --pomegranate: #b42355;
+  --oil: #996015;
+  --on-solid: #ffffff;
+}
+
+.dark {
+  --paper: #120d1c;
+  --surface: #1d152b;
+  --ink: #f3edfc;
+  --muted: #b6a9c9;
+  --line: #392b4d;
+  --grove: #c4a0f5;
+  --grove-soft: #302044;
+  --pomegranate: #f58aae;
+  --oil: #e7ba69;
+  --on-solid: #120d1c;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-grove: var(--grove);
+  --color-grove-soft: var(--grove-soft);
+  --color-pomegranate: var(--pomegranate);
+  --color-oil: var(--oil);
+  --color-on-solid: var(--on-solid);
+}
+
+@theme {
+  --font-display: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-bump: bump 0.35s ease-out;
+  @keyframes bump {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+    line-height: 1.75;
+  }
+  :focus-visible {
+    outline: 2px solid var(--grove);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--grove);
+    color: var(--on-solid);
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1), scale 180ms ease, box-shadow 350ms ease, background-color 280ms ease, border-color 280ms ease, color 280ms ease, background-position 650ms ease;
+  }
+  .btn-solid {
+    @apply bg-grove text-on-solid;
+    background-image: linear-gradient(110deg, transparent 25%, color-mix(in srgb, var(--on-solid) 12%, transparent) 50%, transparent 75%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+  }
+  .btn-line {
+    @apply border border-line bg-surface text-ink;
+  }
+  /* Shared motion for compact controls without changing their size or layout. */
+  .icon-btn,
+  .interactive-chip {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: translate 280ms ease, scale 180ms ease, box-shadow 320ms ease, border-color 280ms ease, color 280ms ease, background-color 280ms ease;
+  }
+  .btn > svg.lucide:not([class*="animate-"]) {
+    transition: translate 320ms ease;
+  }
+  .btn:focus-visible,
+  .icon-btn:focus-visible,
+  .interactive-chip:focus-visible {
+    outline: 2px solid var(--grove);
+    outline-offset: 4px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:not(:disabled):not([aria-disabled="true"]):hover {
+      translate: 0 -2px;
+      box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--grove) 35%, transparent);
+    }
+    .btn-solid:not(:disabled):not([aria-disabled="true"]):hover {
+      background-position: 0 0;
+    }
+    .btn-line:not(:disabled):not([aria-disabled="true"]):hover {
+      border-color: var(--grove);
+      background-color: var(--grove-soft);
+      color: var(--grove);
+    }
+    .btn:not(:disabled):not([aria-disabled="true"]):hover > svg.lucide:not([class*="animate-"]) {
+      translate: 0 -1px;
+    }
+    .icon-btn:not(:disabled):not([aria-disabled="true"]):hover {
+      translate: 0 -1px;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--grove) 12%, transparent);
+    }
+    .interactive-chip:not(:disabled):not([aria-disabled="true"]):hover {
+      translate: 0 -1px;
+    }
+  }
+  .btn:not(:disabled):not([aria-disabled="true"]):active,
+  .icon-btn:not(:disabled):not([aria-disabled="true"]):active,
+  .interactive-chip:not(:disabled):not([aria-disabled="true"]):active {
+    translate: 0 0;
+    scale: 0.98;
+    box-shadow: none;
+    transition-duration: 120ms;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"],
+  .icon-btn:disabled,
+  .icon-btn[aria-disabled="true"],
+  .interactive-chip:disabled,
+  .interactive-chip[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .icon-btn,
+    .interactive-chip,
+    .btn > svg.lucide:not([class*="animate-"]) {
+      transition: none;
+      translate: none !important;
+      scale: none !important;
+    }
+  }
+  /* Sweeping highlight and decorative arrow for selected calls to action. */
+  .btn-featured {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    gap: 0.75rem;
+    border-radius: 0.875rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--grove) 18%, transparent);
+  }
+  .btn-featured.btn-solid {
+    border: 1px solid transparent;
+    background-image: linear-gradient(135deg, var(--grove), color-mix(in srgb, var(--grove) 88%, var(--ink)));
+    background-size: 100% 100%;
+  }
+  .btn-featured::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, color-mix(in srgb, currentColor 22%, transparent) 50%, transparent 75%);
+    translate: -130% 0;
+    transition: translate 1100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .btn-featured::after {
+    content: "";
+    flex: 0 0 1.1rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .btn-featured:dir(rtl)::after {
+    rotate: 180deg;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-featured:not(:disabled):not([aria-disabled="true"]):hover {
+      translate: 0 -3px;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--grove) 25%, transparent);
+    }
+    .btn-featured:not(:disabled):not([aria-disabled="true"]):hover::before {
+      translate: 130% 0;
+    }
+    .btn-featured:not(:disabled):not([aria-disabled="true"]):hover::after {
+      translate: 4px 0;
+    }
+    .btn-featured:dir(rtl):not(:disabled):not([aria-disabled="true"]):hover::after {
+      translate: -4px 0;
+    }
+  }
+  .btn-featured:not(:disabled):not([aria-disabled="true"]):active {
+    translate: 0 0;
+    scale: 0.98;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--grove) 18%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-featured,
+    .btn-featured::before,
+    .btn-featured::after {
+      transition: none;
+      translate: none !important;
+      scale: none !important;
+    }
+    .btn-featured::before {
+      display: none;
+    }
+  }
+  .input {
+    @apply h-12 w-full rounded-xl border border-line bg-surface px-4 text-ink transition-colors placeholder:text-muted/70 hover:border-grove/60 focus:border-grove aria-[invalid=true]:border-pomegranate;
+  }
+  /* Furrow lines for the auth side panel; tinted from the panel's own text colour so it works in both themes. */
+  .furrows {
+    background-image: repeating-linear-gradient(105deg, transparent 0 34px, color-mix(in oklab, var(--on-solid) 9%, transparent) 34px 36px);
+  }
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+}
+
+/* Numbers, prices, codes: always LTR + tabular, even inside RTL text. */
+.figure {
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+/* Theme swap: no element animates its colour mid-switch. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* Native <dialog> modals (filters sheet): freeze the page behind them. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
