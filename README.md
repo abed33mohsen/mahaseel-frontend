@@ -12,7 +12,7 @@ Next.js 16، React 19، JavaScript/JSX، Tailwind CSS، Zustand، TanStack Query
 - `src/lib` و`src/stores`: الاتصال بالخادم والإعدادات وحالة الجلسة.
 - `tests`: اختبارات الانحدار.
 
-**الباك مشروع NestJS منفصل، ومصدره غير موجود في هذا المستودع.** يلزم تشغيله لتعمل الحسابات والطلبات. راجع [دليل تشغيل المشروع الكامل](docs/SETUP.md).
+**الباك مشروع NestJS منفصل، ومصدره غير موجود في هذا المستودع.** مستودعه: [mahaseel-backend](https://github.com/abed33mohsen/mahaseel-backend). يلزم تشغيله لتعمل الحسابات والطلبات. راجع [دليل تشغيل المشروع الكامل](docs/SETUP.md).
 
 ## تشغيل الواجهة
 
