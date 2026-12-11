@@ -33,7 +33,9 @@ For isolation, the original project servers were stopped and its Docker containe
 
 The test-only Docker containers and volumes were removed afterward, and the original services and application were restored. Private test credentials, mailbox contents, and database data are not part of the repository.
 
-## Dependency audit finding — unresolved
+## Dependency audit finding at installation time
+
+A later [dependency update verification](DEPENDENCY-SECURITY-VERIFICATION.md) reduced the current production audit to zero frontend and three moderate backend entries, with no high or critical findings. The table below records the earlier downloaded lockfiles.
 
 Successful installation and functional tests do not constitute a clean security audit. The same check ran `npm audit --omit=dev --json` against the downloaded lockfiles and received:
 
@@ -48,7 +50,7 @@ Review and remediate these findings before claiming production readiness or expo
 
 ## Remaining delivery work
 
-- Review dependency audit findings and validate compatible fixes.
+- Review the remaining moderate backend dependency findings; see the later dependency verification.
 - Complete final UI/UX review across principal buyer, merchant, and administrator screens.
 - Broaden desktop, tablet, physical-phone, and browser checks; the sampled mobile screen does not cover all interfaces.
 - Rehearse fixed-price and auction scenarios for the supervisor demonstration.
