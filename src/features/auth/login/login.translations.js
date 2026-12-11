@@ -1,6 +1,7 @@
 import { defineDict } from "@/lib/i18n/translate";
 export default defineDict({
     ar: {
+        googleUnavailable: "تسجيل الدخول باستخدام Google غير متاح حاليًا. استخدم بريدك الإلكتروني وكلمة المرور.",
         metaTitle: "تسجيل الدخول | محاصيل",
         title: "تسجيل الدخول",
         sub: "أهلًا بعودتك. أدخل بياناتك لمتابعة طلباتك.",
@@ -9,8 +10,6 @@ export default defineDict({
         forgot: "نسيت كلمة المرور؟",
         submit: "تسجيل الدخول",
         submitting: "جارٍ الدخول…",
-        or: "أو",
-        google: "المتابعة باستخدام Google",
         noAccount: "ليس لديك حساب؟",
         signup: "أنشئ حسابًا",
         verified: "تم تأكيد بريدك. سجّل الدخول للمتابعة.",
@@ -22,6 +21,7 @@ export default defineDict({
         verifyNow: "أكّد بريدك الآن",
     },
     en: {
+        googleUnavailable: "Google sign-in is currently unavailable. Use your email and password.",
         metaTitle: "Log in | Mahaseel",
         title: "Log in",
         sub: "Welcome back. Enter your details to follow your orders.",
@@ -30,8 +30,6 @@ export default defineDict({
         forgot: "Forgot your password?",
         submit: "Log in",
         submitting: "Logging in…",
-        or: "or",
-        google: "Continue with Google",
         noAccount: "Don't have an account?",
         signup: "Sign up",
         verified: "Your email is confirmed. Log in to continue.",

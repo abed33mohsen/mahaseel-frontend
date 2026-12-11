@@ -56,11 +56,11 @@ Admin pages also need the server-side admin secret, which the frontend adds itse
 | `/market`          | Product list with search, filters, and live auctions                      |
 | `/market/[id]`     | Product page: details, order or bid panel, live auction box               |
 | `/sellers/[id]`    | Seller profile: rating summary and reviews (sign-in required for reviews) |
-| `/login`           | Sign in, with Google sign-in                                              |
+| `/login`           | Sign in with email and password; Google is unavailable                                              |
 | `/signup`          | Create an account                                                         |
 | `/verify-email`    | Enter the code sent by email, with a resend cooldown                      |
 | `/forgot-password` | Reset a password with an emailed code                                     |
-| `/auth/success`    | Landing page after Google sign-in (exchanges a one-time code)             |
+| `/auth/success`    | Legacy Google link; redirects to login with an unavailable notice             |
 
 ### Buyer (signed in)
 
@@ -114,7 +114,7 @@ Also for buyers: a My bids page (standing bids) and a payment history page.
 ### Authentication and accounts
 
 - Sign up, then verify the email with a code. The resend button has a cooldown.
-- Sign in with email and password, or with Google. Google sign-in lands on `/auth/success`, which exchanges a one-time code for a session.
+- Sign in with email and password. Google sign-in is hidden and disabled while its callback and exchange flow are incomplete. Both `/success` and `/auth/success` redirect to login with an unavailable notice.
 - Forgot password: send a code, verify it, then set a new password.
 - Session tokens refresh automatically. A session ends only when the refresh token is rejected. Rate-limit responses and network errors don't end the session.
 - The return address after sign-in (`?next=`) accepts same-site paths only. External addresses are ignored.

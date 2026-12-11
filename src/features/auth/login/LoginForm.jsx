@@ -11,7 +11,6 @@ import { useT } from "@/lib/i18n/LocaleProvider";
 import { withSuspense } from "@/lib/with-suspense";
 import { useAuthStore } from "@/stores/auth-store";
 import { fetchMe, homeFor, navigateAfterAuth, safeNext, signIn, } from "../auth-api";
-import GoogleButton from "../GoogleSignInButton";
 import { isEmail } from "../auth-validation";
 import dict from "./login.translations";
 function LoginFormBody() {
@@ -71,6 +70,7 @@ function LoginFormBody() {
       <p className="mt-2 text-muted">{t("sub")}</p>
 
       <div className="mt-6 space-y-3 empty:hidden">
+        {params.get("google") === "unavailable" && <Alert tone="info">{t("googleUnavailable")}</Alert>}
         {params.get("verified") && (<Alert tone="success">{t("verified")}</Alert>)}
         {params.get("reset") && <Alert tone="success">{t("reset")}</Alert>}
         {formError && (<Alert tone="error">
@@ -95,10 +95,7 @@ function LoginFormBody() {
         </button>
       </form>
 
-      <p className="my-6 flex items-center gap-4 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
-        {t("or")}
-      </p>
-      <GoogleButton label={t("google")}/>
+
 
       <p className="mt-8 text-center text-sm text-muted">
         {t("noAccount")}{" "}

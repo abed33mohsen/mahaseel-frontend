@@ -8,7 +8,6 @@ import Field from "@/components/field/Field";
 import { useApiError } from "@/lib/api/use-api-error";
 import { useT } from "@/lib/i18n/LocaleProvider";
 import { signUp } from "../auth-api";
-import GoogleButton from "../GoogleSignInButton";
 import { MIN_PASSWORD, isEmail } from "../auth-validation";
 import dict from "./signup.translations";
 export default function SignupForm() {
@@ -73,8 +72,7 @@ export default function SignupForm() {
         </button>
       </form>
 
-      <p className="my-6 flex items-center gap-4 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">{t("or")}</p>
-      <GoogleButton label={t("google")}/>
+
 
       <p className="mt-8 text-center text-sm text-muted">
         {t("haveAccount")}{" "}

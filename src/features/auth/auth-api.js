@@ -1,26 +1,11 @@
-import { ApiError, API_BASE, apiGet, apiPost, pickTokens } from "@/lib/api/api-client";
+import { ApiError, apiGet, apiPost, pickTokens } from "@/lib/api/api-client";
 import { AUTH_STORAGE_KEY, normalizeUser, useAuthStore } from "@/stores/auth-store";
 // Request bodies follow the backend's controller. Verified against auth.controller.ts.
 const pub = { auth: false };
-/**
- * Starts Google sign-in. The backend redirects back to /auth/success with a one-time
- * code, never a token. See the round 2 backend changes.
- */
-export const GOOGLE_URL = `${API_BASE}/auth/google`;
 export async function signIn(email, password) {
     const tokens = pickTokens(await apiPost("/auth/signin", { email, password }, pub));
     if (!tokens)
         throw new ApiError(500, "Malformed sign-in response");
-    return tokens;
-}
-/**
- * Trades the one-time code from the Google callback for tokens. Needs the backend route
- * POST /auth/google/exchange, which is part of the round 2 backend changes.
- */
-export async function exchangeGoogleCode(code) {
-    const tokens = pickTokens(await apiPost("/auth/google/exchange", { code }, pub));
-    if (!tokens)
-        throw new ApiError(500, "Malformed Google exchange response");
     return tokens;
 }
 export const signUp = (b) => apiPost("/auth/signup", b, pub);
