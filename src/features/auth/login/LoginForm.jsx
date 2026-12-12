@@ -86,7 +86,7 @@ function LoginFormBody() {
 
       <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-6 space-y-5">
         <Field label={t("email")} type="email" ltr autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email}/>
-        <Field label={t("password")} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password} labelEnd={<Link href="/forgot-password" className="text-sm text-grove hover:underline">
+        <Field label={t("password")} type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} error={errors.password} labelEnd={<Link href="/forgot-password" className="inline-flex min-h-9 shrink-0 items-center rounded-md text-sm text-grove hover:underline">
               {t("forgot")}
             </Link>}/>
         <button type="submit" disabled={busy} className="btn btn-solid h-12 w-full">
@@ -99,7 +99,7 @@ function LoginFormBody() {
 
       <p className="mt-8 text-center text-sm text-muted">
         {t("noAccount")}{" "}
-        <Link href="/signup" className="font-medium text-grove hover:underline">
+        <Link href="/signup" className="inline-flex min-h-11 items-center rounded-md px-1 font-medium text-grove hover:underline">
           {t("signup")}
         </Link>
       </p>

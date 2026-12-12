@@ -76,7 +76,7 @@ export default function SignupForm() {
 
       <p className="mt-8 text-center text-sm text-muted">
         {t("haveAccount")}{" "}
-        <Link href="/login" className="font-medium text-grove hover:underline">
+        <Link href="/login" className="inline-flex min-h-11 items-center rounded-md px-1 font-medium text-grove hover:underline">
           {t("login")}
         </Link>
       </p>

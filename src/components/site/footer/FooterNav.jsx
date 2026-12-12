@@ -7,8 +7,8 @@ export default function FooterNav({ links, authLinks, }) {
     const items = signedIn
         ? links.filter((l) => l.href === "/market")
         : [...links, ...authLinks];
-    return (<nav className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
-      {items.map((l) => (<Link key={l.href} href={l.href} className="text-muted hover:text-ink">
+    return (<nav className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      {items.map((l) => (<Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center rounded-lg px-1 text-muted hover:text-ink">
           {l.label}
         </Link>))}
     </nav>);

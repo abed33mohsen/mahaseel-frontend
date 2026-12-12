@@ -12,12 +12,12 @@ function windowed(page, total) {
     });
     return out;
 }
-const cell = "grid h-10 min-w-10 place-items-center gap-1 rounded-full px-3 text-sm transition-colors";
+const cell = "inline-flex h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm transition-colors";
 export default async function Pagination({ page, totalPages, hrefFor }) {
     if (totalPages <= 1)
         return null;
     const t = await getT(dict);
-    const edge = "flex items-center border border-line";
+    const edge = "border border-line";
     return (<nav aria-label={t("pageOf", { page, total: totalPages })} className="mt-10 flex flex-wrap items-center justify-center gap-1.5">
       {page > 1 ? (<Link href={hrefFor(page - 1)} className={`${cell} ${edge} hover:border-grove`}>
           <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true"/>
