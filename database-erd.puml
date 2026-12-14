@@ -1,0 +1,141 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam linetype ortho
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #475569
+
+skinparam entity {
+    BorderColor #64748B
+    FontColor #1E293B
+}
+
+hide circle
+
+entity "users" as Users #E8F5E9 {
+    * id : UUID <<PK>>
+    --
+    full_name : VARCHAR
+    email : VARCHAR
+    phone : VARCHAR
+    role : ENUM
+    is_verified : BOOLEAN
+    is_active : BOOLEAN
+}
+
+entity "farms" as Farms #ECFDF5 {
+    * id : UUID <<PK>>
+    --
+    * owner_id : UUID <<FK>>
+    approved_by : UUID <<FK>>
+    name : VARCHAR
+    location_text : VARCHAR
+    status : ENUM
+}
+
+entity "categories" as Categories #E3F2FD {
+    * id : UUID <<PK>>
+    --
+    parent_id : UUID <<FK>>
+    name_ar : VARCHAR
+    name_en : VARCHAR
+    is_active : BOOLEAN
+}
+
+entity "products" as Products #DBEAFE {
+    * id : UUID <<PK>>
+    --
+    * farm_id : UUID <<FK>>
+    category_id : UUID <<FK>>
+    merchant_id : VARCHAR
+    name : VARCHAR
+    quantity : DECIMAL
+    sale_method : ENUM
+    fixed_price : DECIMAL
+    auction_start_price : DECIMAL
+    current_bid : DECIMAL
+    auction_end_at : TIMESTAMP
+    status : ENUM
+}
+
+entity "orders" as Orders #FFF3E0 {
+    * id : UUID <<PK>>
+    --
+    * product_id : UUID <<FK>>
+    * buyer_id : UUID <<FK>>
+    * merchant_id : UUID <<FK>>
+    quantity : DECIMAL
+    offered_price : DECIMAL
+    final_price : DECIMAL
+    status : ENUM
+    delivery_status : ENUM
+}
+
+entity "auction_bids" as Bids #F3E5F5 {
+    * id : UUID <<PK>>
+    --
+    * product_id : UUID <<FK>>
+    * buyer_id : UUID <<FK>>
+    amount : DECIMAL
+    status : ENUM
+    is_winning : BOOLEAN
+}
+
+entity "payments" as Payments #FCE4EC {
+    * id : UUID <<PK>>
+    --
+    * order_id : UUID <<FK, UNIQUE>>
+    * buyer_id : UUID <<FK>>
+    amount : DECIMAL
+    currency : VARCHAR
+    status : ENUM
+}
+
+entity "ratings" as Ratings #E0F2F1 {
+    * id : UUID <<PK>>
+    --
+    * order_id : UUID <<FK>>
+    * reviewer_id : UUID <<FK>>
+    * reviewed_id : UUID <<FK>>
+    score : INTEGER
+    comment : TEXT
+}
+
+entity "notifications" as Notifications #FFFDE7 {
+    * id : UUID <<PK>>
+    --
+    * user_id : UUID <<FK>>
+    title : VARCHAR
+    body : TEXT
+    is_read : BOOLEAN
+}
+
+Users ||--o{ Farms : owns
+Users |o--o{ Farms : approves
+
+Farms ||--o{ Products : contains
+Categories |o--o{ Products : classifies
+Categories |o--o{ Categories : hierarchy
+
+Users ||--o{ Orders : buyer
+Users ||--o{ Orders : merchant
+Products ||--o{ Orders : requested in
+
+Users ||--o{ Bids : submits
+Products ||--o{ Bids : receives
+
+Orders ||--o| Payments : payment
+Users ||--o{ Payments : pays
+
+Orders ||--o{ Ratings : receives
+Users ||--o{ Ratings : reviewer
+Users ||--o{ Ratings : reviewed
+
+Users ||--o{ Notifications : receives
+
+@enduml

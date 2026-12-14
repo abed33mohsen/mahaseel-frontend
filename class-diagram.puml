@@ -1,0 +1,110 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+skinparam nodesep 40
+skinparam ranksep 45
+
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #64748B
+    ArrowColor #475569
+    FontColor #1E293B
+}
+
+hide circle
+
+class User #E8F5E9 {
+    - id: UUID
+    - name: String
+    - email: String
+    - password: String
+    - role: Role
+    --
+    + login()
+    + updateProfile()
+}
+
+class Farm #E8F5E9 {
+    - id: UUID
+    - name: String
+    - location: String
+    - status: String
+    --
+    + updateFarm()
+}
+
+class Category #E3F2FD {
+    - id: UUID
+    - name: String
+}
+
+class Product #E3F2FD {
+    - id: UUID
+    - name: String
+    - price: Decimal
+    - quantity: Number
+    - saleType: String
+    --
+    + updateProduct()
+}
+
+class Order #FFF3E0 {
+    - id: UUID
+    - quantity: Number
+    - totalPrice: Decimal
+    - status: String
+    --
+    + acceptOrder()
+    + confirmReceipt()
+}
+
+class AuctionBid #F3E5F5 {
+    - id: UUID
+    - amount: Decimal
+    - createdAt: DateTime
+    --
+    + placeBid()
+}
+
+class Payment #FCE4EC {
+    - id: UUID
+    - amount: Decimal
+    - status: String
+    --
+    + processPayment()
+}
+
+class Rating #E0F2F1 {
+    - id: UUID
+    - score: Number
+    - comment: String
+}
+
+class Notification #FFFDE7 {
+    - id: UUID
+    - message: String
+    - isRead: Boolean
+}
+
+User "1" -- "0..*" Farm : owns
+Farm "1" -- "0..*" Product : contains
+Category "1" -- "0..*" Product : classifies
+
+User "1" -- "0..*" Order : places
+Product "1" -- "0..*" Order : ordered in
+
+User "1" -- "0..*" AuctionBid : submits
+Product "1" -- "0..*" AuctionBid : receives
+
+Order "1" -- "0..1" Payment : associated with
+
+User "1" -- "0..*" Rating : submits
+User "1" -- "0..*" Notification : receives
+
+@enduml

@@ -1,0 +1,72 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam sequenceMessageAlign center
+skinparam BoxPadding 10
+skinparam ArrowColor #475569
+skinparam LifeLineBorderColor #94A3B8
+
+autonumber
+
+actor "Buyer A" as A #E8F5E9
+
+box "Frontend Layer" #EFF6FF
+    participant "Auction\nInterface" as UI
+end box
+
+box "Backend Layer" #F5F3FF
+    participant "REST API" as API
+    participant "JWT Guard" as Auth
+    participant "Auction\nService" as Service
+    participant "Socket.IO\nGateway" as Socket
+end box
+
+database "PostgreSQL" as DB #FFF3E0
+
+actor "Buyer B" as B #E8F5E9
+
+A -> UI : Enter bid amount
+UI -> API : POST /auctions/bids
+
+activate API
+
+API -> Auth : Validate access token
+Auth --> API : Authorized buyer
+
+API -> Service : Process bid
+
+activate Service
+
+Service -> DB : Lock and retrieve auction
+DB --> Service : Current auction data
+
+alt Valid bid and active auction
+
+    Service -> DB : Save bid and update price
+    DB --> Service : Transaction committed
+
+    Service -> Socket : Publish bid update
+
+    Socket --> UI : bid_update
+    Socket --> B : Live price update via UI
+
+    Service --> API : Bid accepted
+    API --> UI : Success response
+    UI --> A : Display confirmation
+
+else Invalid bid or closed auction
+
+    Service --> API : Reject bid
+    API --> UI : Error response
+    UI --> A : Display error message
+
+end
+
+deactivate Service
+deactivate API
+
+@enduml

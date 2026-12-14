@@ -77,3 +77,6 @@ next-env.d.ts
 !/scripts/stop-local.cjs
 !/scripts/demo-data.cjs
 !/scripts/seed-demo.cjs
+
+!/scripts/configure-gmail.cjs
+!/scripts/setup-gmail.ps1

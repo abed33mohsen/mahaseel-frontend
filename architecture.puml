@@ -1,0 +1,67 @@
+@startuml
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 18
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+
+skinparam ArrowColor #64748B
+skinparam ArrowThickness 1.5
+
+skinparam rectangle {
+    BorderColor #94A3B8
+    FontColor #1E293B
+}
+
+rectangle "<size:28><&people></size>\n<b>System Users</b>\nVisitor • Buyer • Seller • Administrator" as Users #ECFDF5
+
+rectangle "<size:28><&monitor></size>\n<b>Presentation Layer</b>\nNext.js • React • JavaScript • Tailwind CSS" as Frontend #EFF6FF
+
+rectangle "<b>Application Layer</b>\nNestJS • TypeScript" as Backend #F5F3FF {
+
+    rectangle "<&lock> Authentication\nand Authorization" as Auth #FFFFFF
+    rectangle "<&box> Farm and Product\nManagement" as Products #FFFFFF
+
+    rectangle "<&cart> Order\nManagement" as Orders #FFFFFF
+    rectangle "<&clock> Real-Time\nAuctions" as Auctions #FFFFFF
+
+    rectangle "<&credit-card> Payment\nSimulation" as Payments #FFFFFF
+    rectangle "<&cog> Administration\nand Notifications" as Admin #FFFFFF
+
+    Auth -[hidden]right- Products
+    Orders -[hidden]right- Auctions
+    Payments -[hidden]right- Admin
+
+    Auth -[hidden]down- Orders
+    Products -[hidden]down- Auctions
+    Orders -[hidden]down- Payments
+    Auctions -[hidden]down- Admin
+}
+
+rectangle "<b>Data and Infrastructure Layer</b>" as Infrastructure #F8FAFC {
+
+    database "<b>PostgreSQL</b>\nRelational Database\nTypeORM" as DB #FFF7ED
+
+    database "<b>Redis</b>\nCaching" as Cache #FEF2F2
+
+    rectangle "<&layers>\n<b>BullMQ</b>\nBackground Jobs" as Jobs #F0FDFA
+
+    DB -[hidden]right- Cache
+    Cache -[hidden]right- Jobs
+}
+
+Users <--> Frontend
+Frontend <--> Backend : REST API / Socket.IO
+
+Backend <--> DB
+Backend <--> Cache
+Backend <--> Jobs
+
+Jobs ..> Cache
+
+@enduml

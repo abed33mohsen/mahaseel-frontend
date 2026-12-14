@@ -1,0 +1,42 @@
+@startuml
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam nodesep 35
+skinparam ranksep 45
+skinparam ArrowColor #475569
+skinparam ArrowThickness 1.2
+skinparam padding 15
+
+actor "Buyer A" as BuyerA #E8F5E9
+actor "Buyer B" as BuyerB #E8F5E9
+
+rectangle "Auction Interface A\n:Frontend" as UIA #E3F2FD
+rectangle "Auction Interface B\n:Frontend" as UIB #E3F2FD
+
+rectangle "Auction Controller\n:REST API" as API #EDE9FE
+rectangle "JWT Authentication\n:Guard" as Auth #FCE7F3
+rectangle "Auction Service\n:Backend" as Service #EDE9FE
+database "PostgreSQL\n:Database" as DB #FFF3E0
+rectangle "Auction Gateway\n:Socket.IO" as Socket #E0F2F1
+
+BuyerA -down-> UIA : 1. Submit bid
+UIA -down-> API : 2. POST /auctions/bids
+
+API -right-> Auth : 2.1 Validate access token\nand buyer role
+API -down-> Service : 2.2 Process authorized bid
+
+Service -right-> DB : 2.2.1 Lock auction, validate,\nsave bid and commit
+Service -down-> Socket : 2.2.2 Publish committed bid update
+
+API ..> UIA : 3. Return bid result
+
+Socket --> UIA : 4. Broadcast bid_update
+Socket -down-> UIB : 4. Broadcast bid_update
+UIB -down-> BuyerB : 4.1 Display updated price
+
+@enduml

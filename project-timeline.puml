@@ -1,0 +1,43 @@
+@startgantt
+
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam shadowing false
+
+Project starts 2026-11-02
+printscale weekly
+
+[Project Selection] starts 2026-11-02
+[Project Selection] ends 2026-11-08
+
+[Requirements Analysis] starts 2026-11-09
+[Requirements Analysis] ends 2026-11-22
+
+[System Design] starts 2026-11-23
+[System Design] ends 2026-12-06
+
+[Frontend Development] starts 2026-11-23
+[Frontend Development] ends 2026-12-13
+
+[Backend Development] starts 2026-11-23
+[Backend Development] ends 2026-12-13
+
+[Integration and Testing] starts 2026-12-07
+[Integration and Testing] ends 2026-12-20
+
+[Project Documentation] starts 2026-12-07
+[Project Documentation] ends 2026-12-27
+
+[Presentation Preparation] starts 2026-12-21
+[Presentation Preparation] ends 2026-12-27
+
+[Project Selection] is colored in LightGreen
+[Requirements Analysis] is colored in LightBlue
+[System Design] is colored in Lavender
+[Frontend Development] is colored in LightSkyBlue
+[Backend Development] is colored in LightSalmon
+[Integration and Testing] is colored in Wheat
+[Project Documentation] is colored in LightGreen
+[Presentation Preparation] is colored in Pink
+
+@endgantt
