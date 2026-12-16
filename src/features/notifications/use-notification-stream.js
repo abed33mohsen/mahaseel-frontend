@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { API_BASE, isObj } from "@/lib/api/api-core";
 import { apiPost } from "@/lib/api/api-client";
 import { useAuthStore } from "@/stores/auth-store";
-/** Tickets are single-use (60 s TTL), so every (re)connect needs a fresh one. */
+// كل اتصال جديد يحتاج تذكرة جديدة.
 async function getTicket() {
     const r = await apiPost("/notifications/stream-ticket");
     const body = isObj(r) && isObj(r.data) ? r.data : r;
@@ -13,12 +13,6 @@ async function getTicket() {
         throw new Error("no stream ticket");
     return ticket;
 }
-/**
- * Parses one SSE frame. Returns the payload only for a default "message" event with data.
- * Comments (`:ping`), named events such as "heartbeat", and empty frames return null.
- * The old parser read any data line, so each heartbeat looked like a notification and
- * triggered a refetch of every notification query.
- */
 function payloadOf(frame) {
     let event = "message";
     const data = [];
@@ -51,7 +45,6 @@ function onPayload(qc, p) {
     if (p.referenceType === "withdrawal")
         void qc.invalidateQueries({ queryKey: ["wallet"] });
 }
-/** Opens the stream and keeps it open, reconnecting with backoff. Returns a function that stops it. */
 function startStream(qc) {
     const ctrl = new AbortController();
     let stopped = false;
@@ -98,19 +91,11 @@ function startStream(qc) {
         ctrl.abort();
     };
 }
-// The bell can mount more than once (desktop and mobile headers), and each mount called the
-// hook. Every mount used to open its own stream. Now one shared stream runs while at least one
-// component is mounted, and it stops when the last one unmounts.
+// نستخدم اتصال إشعارات واحد حتى لو ظهرت الجرس بأكثر من مكان.
 let consumers = 0;
 let stopShared = null;
-/**
- * Live notifications. Gets a single-use ticket with the Bearer token, then opens the stream
- * with the ticket in the URL. The bell's 60 s polling is the fallback if the stream never
- * connects.
- */
 export function useNotificationStream() {
     const qc = useQueryClient();
-    // Depends on signed-in state only, not the token itself. A token refresh doesn't restart the stream.
     const signedIn = useAuthStore((s) => !!s.accessToken);
     useEffect(() => {
         if (!signedIn)

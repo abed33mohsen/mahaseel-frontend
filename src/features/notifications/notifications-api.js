@@ -1,14 +1,12 @@
 import { isObj } from "@/lib/api/api-core";
 import { API_BASE, apiGet, apiPatch, apiPost } from "@/lib/api/api-client";
 import { normalizePage } from "@/lib/api/pagination";
-/** `GET /notifications/unread/count` returns a bare number. The wrapped forms are a fallback. */
 export async function fetchUnreadCount() {
     const r = await apiGet("/notifications/unread/count");
     const v = isObj(r) ? (isObj(r.data) ? (r.data.count ?? r.data.unread) : (r.data ?? r.count ?? r.unread)) : r;
     const n = Number(v);
     return Number.isFinite(n) ? n : 0;
 }
-/** `GET /notifications/unread` returns a bare array. */
 export async function fetchUnread() {
     const r = await apiGet("/notifications/unread", { limit: 10 });
     const list = Array.isArray(r) ? r : isObj(r) ? (Array.isArray(r.items) ? r.items : Array.isArray(r.data) ? r.data : []) : [];
@@ -16,17 +14,14 @@ export async function fetchUnread() {
 }
 export const markRead = (id) => apiPatch(`/notifications/${id}/read`);
 export const markAllRead = () => apiPatch("/notifications/read-all");
-const clean = (s) => (s ?? "").replace(/https?:\/\/\S+/g, "").trim(); // payment links live on the order page
-/** Many notifications carry only Arabic text (`title: ''`), so fall back across languages. */
+const clean = (s) => (s ?? "").replace(/https?:\/\/\S+/g, "").trim();
 export const notifTitle = (n, locale) => clean(locale === "ar" ? n.titleAr || n.title : n.title || n.titleAr);
 export const notifBody = (n, locale) => clean(locale === "ar" ? n.bodyAr || n.body : n.body || n.bodyAr);
 export const NOTIFICATIONS_PAGE_SIZE = 20;
-/** `GET /notifications` returns { items, meta }, the same shape as every other list. */
 export const fetchNotifications = async (page) => normalizePage(await apiGet("/notifications", { page, limit: NOTIFICATIONS_PAGE_SIZE }), page, NOTIFICATIONS_PAGE_SIZE);
-/** Where a notification leads, by who is reading it. */
 export function notificationHref(n, role) {
     if (n.type?.startsWith("account_"))
-        return "/account"; // promotion and suspension notices
+        return "/account";
     const id = n.referenceId;
     if (!id)
         return null;
@@ -42,16 +37,6 @@ export function notificationHref(n, role) {
         return role === "MERCHANT" ? "/merchant/wallet" : null;
     return null;
 }
-/**
- * Live notifications over SSE. EventSource can't send an Authorization header, so the
- * browser first asks for a single-use ticket (valid 60 s) with its token, then opens the
- * stream with the ticket in the URL. The token never appears in a URL.
- *
- * On error the stream closes and reopens after a back-off with a fresh ticket. Heartbeats
- * are typed "heartbeat" and don't reach onmessage.
- *
- * Returns a function that stops the stream.
- */
 export function openNotificationStream(onNotification) {
     let es = null;
     let stopped = false;
@@ -80,7 +65,7 @@ export function openNotificationStream(onNotification) {
                     onNotification(JSON.parse(e.data));
                 }
                 catch {
-                    // A malformed event is dropped. The next fetch of the unread count corrects the badge.
+                    // لا نوقف باقي العملية عند فشل هذه الخطوة.
                 }
             };
             es.onerror = () => {

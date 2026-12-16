@@ -48,7 +48,6 @@ function MerchantOrdersBody() {
         closeDialog();
         setError(null);
     };
-    // 500 and 503 both mean the payment provider didn't respond, so both get the same message.
     const failed = (e) => {
         closeDialog();
         setError(apiError(e, {
@@ -86,7 +85,6 @@ function MerchantOrdersBody() {
                 const status = norm(o.status);
                 const img = o.product ? coverOf(o.product) : null;
                 const steps = status === "ACCEPTED" ? nextDeliverySteps(o) : [];
-                // The phone number is in the response only after acceptance, so show it only then.
                 const phone = status === "ACCEPTED" || status === "COMPLETED"
                     ? o.buyer?.phone
                     : null;

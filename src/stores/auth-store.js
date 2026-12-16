@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 export const AUTH_STORAGE_KEY = "mahaseel-auth";
-/** Backend enums may be lowercase; the whole UI compares against uppercase roles, so normalise once at every entry point. */
+// نوحّد كتابة الدور قبل استخدامه في الواجهة.
 export const normalizeUser = (u) => {
     if (!u || !u.role)
         return u;
@@ -22,12 +22,10 @@ export const useAuthStore = create()(persist((set) => ({
         refreshToken,
         user,
     }),
-    // Rehydration from localStorage runs synchronously inside create(), before useAuthStore is assigned.
-    // Defer the flag to a microtask so the store exists by the time it's set.
+    // نؤجل العلامة حتى يكتمل إنشاء مخزن الجلسة.
     onRehydrateStorage: () => () => {
         queueMicrotask(() => useAuthStore.setState({ hydrated: true }));
     },
-    // Sessions saved before normalizeUser existed may still hold a lowercase role.
     merge: (persisted, current) => {
         const p = persisted;
         return {

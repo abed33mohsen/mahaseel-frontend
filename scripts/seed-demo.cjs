@@ -51,7 +51,6 @@ async function seed() {
     await db.query('COMMIT'); committed = true;
   } catch (error) { if (!committed) await db.query('ROLLBACK'); throw error; }
   finally { await db.end(); }
-  // Clear public listing caches only. Never flush Redis or remove other sessions.
   const Redis = load('ioredis'); const redis = new Redis({ host: env.REDIS_HOST, port: Number(env.REDIS_PORT || 16379), password: env.REDIS_PASSWORD || undefined, maxRetriesPerRequest: 1 });
   redis.on('error', () => {});
   try {

@@ -1,6 +1,5 @@
 import { ApiError, apiGet, apiPost, pickTokens } from "@/lib/api/api-client";
 import { AUTH_STORAGE_KEY, normalizeUser, useAuthStore } from "@/stores/auth-store";
-// Request bodies follow the backend's controller. Verified against auth.controller.ts.
 const pub = { auth: false };
 export async function signIn(email, password) {
     const tokens = pickTokens(await apiPost("/auth/signin", { email, password }, pub));
@@ -14,25 +13,14 @@ export const resendVerification = (email) => apiPost("/auth/resend-verification"
 export const sendResetCode = (email) => apiPost("/auth/reset/send-code", { email }, pub);
 export const verifyResetCode = (email, code) => apiPost("/auth/reset/verify", { email, code }, pub);
 export const changePassword = (email, newPassword, resetToken) => apiPost("/auth/reset/change-password", { email, newPassword, resetToken }, pub);
-/**
- * Sets a password on an account that has none, such as a Google-only account. Needs a
- * signed-in session, so the access token is sent.
- */
 export const setPassword = (newPassword) => apiPost("/auth/set-password", { newPassword });
-/** Ends the session on this device. */
 export const logout = () => apiPost("/auth/logout");
-/** Ends every session on every device. */
 export const logoutAll = () => apiPost("/auth/logout-all");
 export async function fetchMe() {
     const res = await apiGet("/users/me");
     return normalizeUser(res.data ?? res);
 }
-/** Only same-site paths. Blocks `?next=https://evil.com` and `//evil.com`. */
 export { safeNext, homeFor } from "./auth-navigation";
-/**
- * Hard navigation after login. Confirms the persisted auth state has reached
- * localStorage before leaving, so the next page doesn't boot logged out.
- */
 export async function navigateAfterAuth(path) {
     const token = useAuthStore.getState().accessToken;
     for (let i = 0; i < 10; i++) {
@@ -42,13 +30,12 @@ export async function navigateAfterAuth(path) {
     }
     window.location.href = path;
 }
-/** Best-effort server logout (blacklists the access token), then clears local state and reloads. */
 export async function signOut() {
     try {
         await logout();
     }
     catch {
-        // The local session is what matters.
+        // لا نوقف باقي العملية عند فشل هذه الخطوة.
     }
     useAuthStore.getState().clear();
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a hard reload drops every cached query and in-memory token

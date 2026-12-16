@@ -62,8 +62,6 @@ function BankForm({ account, onDone }) {
             onDone();
         }
         catch (err) {
-            // 409: this account number is already saved. A 400 is a validation problem and gets
-            // the generic message.
             setFormError(apiError(err, { 409: t("duplicate") }));
             setBusy(false);
         }
@@ -141,7 +139,7 @@ export default function BankAccounts() {
       </QueryState>
 
       <Dialog open={editing !== null} title={editing && editing !== "new" ? t("editTitle") : t("addTitle")} onClose={() => setEditing(null)} wide>
-        {/* The key resets the form when the target changes. Without it, the fields keep the previous account's values. */}
+        { }
         <BankForm key={editing === "new" || !editing ? "new" : editing.id} account={editing === "new" ? null : editing} onDone={() => setEditing(null)}/>
       </Dialog>
       <ConfirmDialog open={!!removing} title={t("removeTitle")} body={t("removeBody")} confirmLabel={t("removeYes")} cancelLabel={t("keep")} danger busy={remove.isPending} onConfirm={() => removing && remove.mutate(removing.id)} onClose={() => !remove.isPending && setRemoving(null)}/>

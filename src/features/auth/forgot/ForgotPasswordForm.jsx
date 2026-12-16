@@ -98,7 +98,7 @@ export default function ForgotForm() {
             return setFieldError({ confirm: t("errMismatch") });
         setBusy(true);
         try {
-            // Keep the verification proof in memory and submit it only with the new password.
+            // نحتفظ بإثبات التحقق بالذاكرة لحد إرسال كلمة المرور الجديدة.
             await changePassword(email.trim(), password, resetToken);
             router.push("/login?reset=1");
         }

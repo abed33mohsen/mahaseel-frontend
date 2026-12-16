@@ -45,11 +45,11 @@ const started = [];
   console.log('Logs: ' + logs);
   console.log('Stop servers: npm run stop:local (or Stop-Mahaseel.cmd). Docker data is kept.');
 })().catch(error => {
-  // Only terminate processes created by this invocation.
+  // نوقف فقط السيرفرات التي شغّلها هذا الأمر.
   for (const child of started) {
     if (child.pid && child.exitCode === null && !child.signalCode) {
       if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true });
-      else { try { process.kill(-child.pid, 'SIGTERM'); } catch { /* Already stopped. */ } }
+      else { try { process.kill(-child.pid, 'SIGTERM'); } catch { /* لا نوقف باقي العملية عند فشل هذه الخطوة. */ } }
     }
     child.unref();
   }

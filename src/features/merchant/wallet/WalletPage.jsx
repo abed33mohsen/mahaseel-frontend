@@ -165,7 +165,7 @@ export default function WalletPage() {
           {(d) => (<>
               <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
                 {d.items.map((x) => {
-                const kind = norm(x.type); // credit | debit | hold | release
+                const kind = norm(x.type);
                 const credit = kind === "CREDIT" || kind === "RELEASE";
                 const sign = kind === "CREDIT" || kind === "RELEASE" ? "+" : kind === "DEBIT" ? "−" : "";
                 const reason = norm(x.reason);

@@ -7,7 +7,6 @@ import adminDict from "../admin.translations";
 import { adminMutate } from "../admin-api";
 import ReasonDialog from "../ReasonDialog";
 import dict from "./farms.translations";
-/** The moderation buttons (and their dialogs) for one farm. `run` is useAdminAction().run. */
 export default function FarmActions({
   id,
   status,

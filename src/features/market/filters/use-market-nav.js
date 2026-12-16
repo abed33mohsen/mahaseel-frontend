@@ -1,10 +1,6 @@
 "use client";
 import { useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
-/**
- * Returns `update(patch)`: merges the patch into the current URL params
- * (undefined removes a key), resets pagination, and replaces the URL.
- */
 export function useMarketNav() {
     const router = useRouter();
     const pathname = usePathname();

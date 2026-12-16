@@ -4,8 +4,8 @@ import Link from "next/link";
 import Money from "@/components/Money";
 import { useT } from "@/lib/i18n/LocaleProvider";
 import dict from "./hero.translations";
-const TOTAL = 2 * 3600 + 14 * 60 + 37; // demo countdown, seconds
-const EVERY = 4; // a new bid lands every 4 seconds
+const TOTAL = 2 * 3600 + 14 * 60 + 37;
+const EVERY = 4;
 const START_PRICE = 120;
 const amountAt = (k) => 150 + 5 * k + 5 * Math.floor(k / 3);
 const pad = (n) => String(n).padStart(2, "0");
@@ -13,7 +13,6 @@ export default function AuctionCard() {
     const t = useT(dict);
     const [tick, setTick] = useState(0);
     useEffect(() => {
-        // The one moving thing on the page. Stays still for people who ask for less motion.
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
             return;
         const id = setInterval(() => setTick((s) => (s + 1) % 600), 1000);
@@ -21,8 +20,6 @@ export default function AuctionCard() {
     }, []);
     const left = TOTAL - tick;
     const n = Math.floor(tick / EVERY);
-    // Bids are numbered from 0, the opening bid. The old code could go below zero early on, which showed
-    // bids that were placed before the auction started.
     const bids = [0, 1, 2].map((i) => {
         const k = Math.max(0, n - i);
         return { amount: amountAt(k), age: tick - k * EVERY };

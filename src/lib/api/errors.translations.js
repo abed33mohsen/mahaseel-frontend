@@ -1,4 +1,3 @@
-// Save as errors.i18n.ts. The upload dropped the dot, and useApiError imports "./errors.translations".
 import { defineDict } from "@/lib/i18n/translate";
 export default defineDict({
     ar: {

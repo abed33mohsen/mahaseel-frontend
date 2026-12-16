@@ -2,20 +2,13 @@ import { SALE_METHOD } from "@/lib/enums";
 import { UNITS } from "./market-constants";
 export const PAGE_SIZE = 12;
 export const FILTER_KEYS = ["categoryId", "saleMethod", "priceMin", "priceMax", "location", "unit"];
-/**
- * True when a URL value names this sale method, ignoring case. Before this, parseQuery and the
- * filter chips compared a lowercased URL value to the enum constant. If the constant was
- * uppercase, the sale-method filter silently did nothing.
- */
 export const isMethod = (value, method) => (value ?? "").toLowerCase() === String(method).toLowerCase();
 const one = (v) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
-// FilterMarketDto: priceMin / priceMax are @Min(1), page is @Min(1) @IsInt
 const atLeastOne = (v) => {
     const n = Number(v);
     return v && Number.isFinite(n) && n >= 1 ? n : undefined;
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** Sanitises URL params so the backend's ValidationPipe never rejects them. */
 export function parseQuery(sp) {
     const method = one(sp.saleMethod);
     const categoryId = one(sp.categoryId);

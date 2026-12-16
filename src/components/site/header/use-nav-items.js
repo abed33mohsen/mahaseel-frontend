@@ -3,7 +3,6 @@ import { useT } from "@/lib/i18n/LocaleProvider";
 import { useMe } from "@/features/auth/use-me";
 import { useSignedIn } from "@/features/auth/use-signed-in";
 import dict from "./auth-actions.translations";
-/** Visitors get the marketing links. Signed-in users get links for their role instead. */
 export function useNavItems(publicLinks) {
     const t = useT(dict);
     const signedIn = useSignedIn();

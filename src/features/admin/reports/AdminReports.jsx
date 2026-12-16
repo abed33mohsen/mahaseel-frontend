@@ -62,7 +62,7 @@ export default function Reports() {
         empty={<p className="py-8 text-center text-muted">{t("noData")}</p>}
       >
         {(rows) => {
-          const chrono = [...rows].reverse(); // the API answers newest-first
+          const chrono = [...rows].reverse();
           return (
             <>
               <dl className="grid gap-4 sm:grid-cols-3">

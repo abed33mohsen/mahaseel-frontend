@@ -5,7 +5,6 @@ import { useT } from "@/lib/i18n/LocaleProvider";
 import { useAuthStore } from "@/stores/auth-store";
 import AccountMenu from "./AccountMenu";
 import dict from "./auth-actions.translations";
-/** Login / sign-up for visitors; notification bell + account menu once signed in. */
 export default function AuthActions() {
     const t = useT(dict);
     const hydrated = useAuthStore((s) => s.hydrated);

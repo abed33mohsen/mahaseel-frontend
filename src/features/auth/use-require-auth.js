@@ -2,7 +2,6 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
-/** True once the session is loaded and present; otherwise sends the visitor to /login?next=<this page>. */
 export function useRequireAuth() {
     const router = useRouter();
     const pathname = usePathname();

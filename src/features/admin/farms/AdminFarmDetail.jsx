@@ -25,8 +25,7 @@ export default function AdminFarmDetail({ id }) {
   const router = useRouter();
   const act = useAdminAction();
   const q = useAdminQuery("farm", `/farms/${id}`);
-  // Links expire after 5 minutes. Refetching every 4 minutes, and when the window regains focus, keeps
-  // the link on screen usable.
+  // نجدّد رابط الملف قبل انتهاء صلاحيته.
   const docs = useQuery({
     queryKey: ["admin", "farm-docs", id],
     queryFn: async () => unwrapData(await adminGet(`/farms/${id}/documents`)),

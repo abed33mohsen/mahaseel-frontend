@@ -21,13 +21,6 @@ const NAV = [
     { href: "/admin/reports", key: "navReports", Icon: BarChart3 },
     { href: "/admin/audit", key: "navAudit", Icon: ScrollText },
 ];
-/**
- * Admin accounts only. The admin secret never reaches the browser: the server proxy adds it to
- * every request. Access control is the admin role, checked by the backend, and the secret plus
- * the server's IP allowlist. The old step that asked for the secret in the browser is gone. It
- * was needed only while the browser held the secret, and it would now just ask for a value the
- * browser doesn't have.
- */
 export default function AdminShell({ children }) {
     const t = useT(dict);
     const ready = useRequireAuth();

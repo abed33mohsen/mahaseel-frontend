@@ -8,12 +8,10 @@ export function ListSkeleton({ rows = 3, height = "h-28", }) {
       {Array.from({ length: rows }, (_, i) => (<li key={i} className={`${height} rounded-2xl border border-line bg-surface`}/>))}
     </ul>);
 }
-/** Loading → error (with retry) → empty → content, the same everywhere. */
 export default function QueryState({ q, isEmpty, empty, skeleton, children, }) {
     const t = useT(dict);
     if (q.isPending) {
-        // A disabled query stays pending and never fetches. Showing a skeleton for it would never end, so
-        // render nothing. The page that disabled the query shows its own placeholder.
+        // الطلب المتوقف لا يحتاج شاشة تحميل.
         if (q.fetchStatus === "idle")
             return null;
         return <>{skeleton ?? <ListSkeleton />}</>;

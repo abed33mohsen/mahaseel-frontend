@@ -54,7 +54,7 @@ function LoginFormBody() {
                 role = me.role;
             }
             catch {
-                // profile can load on the next page; the tokens are what matter here
+                // لا نوقف باقي العملية عند فشل هذه الخطوة.
             }
             await navigateAfterAuth(safeNext(params.get("next")) ?? homeFor(role));
         }

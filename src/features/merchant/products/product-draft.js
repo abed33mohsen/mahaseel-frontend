@@ -23,7 +23,6 @@ export function parseProductDraft(raw) {
     } catch { return null; }
 }
 
-/** Returns translation keys so the same validation works in either locale. */
 export function validateProduct(values, approvedIds) {
     const errors = {};
     if (!values.farmId || !approvedIds.includes(values.farmId)) errors.farmId = "errFarm";

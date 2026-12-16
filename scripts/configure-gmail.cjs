@@ -20,7 +20,7 @@ async function configure(input, backend = resolveBackend()) {
   const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 587, secure: false, requireTLS: true, auth: { user: email, pass }, connectionTimeout: 20000, greetingTimeout: 30000, socketTimeout: 30000 });
   try { await transport.verify(); } finally { transport.close(); }
   const after = updatedEnvironment(before, { MAIL_HOST: 'smtp.gmail.com', MAIL_PORT: '587', MAIL_SECURE: 'false', MAIL_USER: email, MAIL_PASS: pass, MAIL_FROM_ADDRESS: `Mahaseel <${email}>` });
-  // Keep the backup private, adjacent to .env, and do not overwrite old backups.
+  // نحفظ نسخة خاصة من الإعدادات قبل التغيير.
   const backup = file + '.before-gmail-' + Date.now();
   fs.writeFileSync(backup, before, { flag: 'wx', mode: 0o600 });
   fs.writeFileSync(file, after, { mode: 0o600 });

@@ -1,9 +1,3 @@
-/**
- * Enum values the frontend SENDS, copied from the backend enums (src/common/enums/*).
- * The backend mixes casing on purpose of history: almost everything is lowercase, but
- * OrderStatus and DeliveryStatus are UPPERCASE and ProductStatus.INACTIVE is 'in-active'.
- * Values the UI only READS go through `norm()` in features/orders/status.ts instead.
- */
 export const ROLE = { MERCHANT: "merchant", BUYER: "buyer", ADMIN: "admin" };
 export const SALE_METHOD = { FIXED: "fixed", AUCTION: "auction" };
 export const DELIVERY_METHOD = { FROM_FARM: "from_farm", DRIVER: "driver" };
@@ -22,9 +16,5 @@ export const PRODUCT_STATUS = {
 };
 export const WITHDRAWAL_STATUS = { PENDING: "pending", PROCESSING: "processing", COMPLETED: "completed", REJECTED: "rejected" };
 export const NOTIFICATION_TYPE = { SYSTEM: "system" };
-/**
- * FlagReason / FlagStatus live in rating.entity.ts, which wasn't shared — these are best guesses.
- * Replace with the real values (lowercase like most of the backend, or not).
- */
 export const FLAG_REASONS = ["abusive", "false", "spam", "other"];
 export const FLAG_STATUS = { PENDING: "pending", REVIEWED: "reviewed", DISMISSED: "dismissed", REMOVED: "removed" };

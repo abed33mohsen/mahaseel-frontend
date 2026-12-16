@@ -37,13 +37,6 @@ function StatusPill({ status }) {
             : t("UNKNOWN")}
     </Badge>);
 }
-/**
- * Everything the admin needs to move the money: bank details, then approve (only after the transfer
- * has actually gone out) or reject with a reason the merchant will see.
- *
- * The note box does two jobs. On approval it's an internal note. On rejection it's the reason the
- * merchant sees. The hint says so.
- */
 function Review({ id, run, busy, onDone, }) {
     const t = useT(dict);
     const ta = useT(adminDict);

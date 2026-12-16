@@ -1,11 +1,9 @@
 export const STATUS_KEYS = ["PENDING", "AWAITING_PAYMENT", "ACCEPTED", "REJECTED", "CANCELLED", "COMPLETED", "REFUNDED", "PREPARING", "IN_DELIVERY", "READY_PICKUP", "DELIVERED"];
-/** Case/format-insensitive, so it works whether the enums are 'IN_DELIVERY', 'in_delivery' or 'in-delivery'. */
 export const norm = (s) => {
     const k = String(s ?? "").trim().toUpperCase().replace(/[\s-]+/g, "_");
-    return k === "IN_ACTIVE" ? "INACTIVE" : k; // ProductStatus.INACTIVE is spelled 'in-active' on the backend
+    return k === "IN_ACTIVE" ? "INACTIVE" : k;
 };
 const known = (s) => STATUS_KEYS.includes(s);
-/** The one label a buyer cares about: once paid, the delivery stage replaces plain "accepted". */
 export function statusKey(o) {
     const s = norm(o.status);
     const d = norm(o.deliveryStatus);
@@ -28,7 +26,6 @@ const TONES = {
 };
 export const toneOf = (k) => (k ? TONES[k] : "wait");
 export const isStopped = (o) => ["REJECTED", "CANCELLED", "REFUNDED"].includes(norm(o.status));
-/** [sent, accepted, paid, delivered, receipt confirmed] */
 export function progress(o) {
     const s = norm(o.status);
     const completed = s === "COMPLETED";
@@ -38,7 +35,7 @@ export function progress(o) {
     return [true, accepted, paid, delivered, completed];
 }
 
-/** Buyer guidance follows the order state first; stale delivery values cannot override it. */
+// حالة الطلب لها الأولوية على بيانات التسليم القديمة.
 export function orderGuidance(order) {
     const status = norm(order.status);
     if (status === "PENDING") return { message: "msgPending", action: null };

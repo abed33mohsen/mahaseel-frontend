@@ -9,7 +9,7 @@ export function LocaleProvider({ initial, children }) {
     const [locale, set] = useState(initial);
     const setLocale = useCallback((next) => {
         document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
-        // Flip lang/dir immediately — router.refresh() alone doesn't reliably update <html>.
+        // نغيّر اللغة والاتجاه مباشرة عند التبديل.
         document.documentElement.lang = next;
         document.documentElement.dir = dirFor(next);
         set(next);
@@ -24,7 +24,6 @@ export function useLocale() {
         throw new Error("useLocale must be used inside <LocaleProvider>");
     return { ...ctx, dir: dirFor(ctx.locale) };
 }
-/** Client-component `t()` for one section's dictionary. */
 export function useT(dict) {
     const { locale } = useLocale();
     return useMemo(() => makeT(dict, locale), [dict, locale]);

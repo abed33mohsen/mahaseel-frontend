@@ -23,7 +23,6 @@ import { useAdminAction, useAdminList, useAdminQuery } from "../admin-api";
 import FarmActions from "./FarmActions";
 import dict from "./farms.translations";
 const FILTERS = ["pending", "approved", "rejected", "suspended"];
-// API stat keys -> translation keys. Status counts reuse the filter labels.
 const STAT_LABELS = {
   total: "statTotal",
   pending: "filterPending",
@@ -44,8 +43,6 @@ function AdminFarmsBody() {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const stats = useAdminQuery("farm-stats", "/farms/stats");
-  // One list for every filter, pending included. The old separate pending endpoint took no search
-  // term, so the search box did nothing under that filter.
   const q = useAdminList("farms", "/farms", page, {
     status: status ? FARM_STATUS[status.toUpperCase()] : undefined,
     search,

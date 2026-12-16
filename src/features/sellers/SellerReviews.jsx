@@ -12,7 +12,6 @@ import { useLocale, useT } from "@/lib/i18n/LocaleProvider";
 import { fetchUserRatings, nameOf } from "@/features/ratings/ratings-api";
 import { useAuthStore } from "@/stores/auth-store";
 import dict from "./sellers.translations";
-/** The ratings endpoint is behind the login guard, so guests are invited to sign in instead. */
 export default function SellerReviews({ userId }) {
     const t = useT(dict);
     const { locale } = useLocale();

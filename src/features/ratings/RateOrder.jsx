@@ -10,7 +10,6 @@ import { useApiError } from "@/lib/api/use-api-error";
 import { useT } from "@/lib/i18n/LocaleProvider";
 import dict from "./ratings.translations";
 import { createRating } from "./ratings-api";
-/** Both sides can rate once an order is completed; the backend enforces one rating per reviewer per order (409). */
 export default function RateOrder({ orderId }) {
     const t = useT(dict);
     const apiError = useApiError();

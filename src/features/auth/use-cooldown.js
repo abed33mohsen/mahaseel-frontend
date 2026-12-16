@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-/** Counts down once per second from `initial`; call the setter to restart it. */
 export function useCooldown(initial = 0) {
     const [left, setLeft] = useState(initial);
     useEffect(() => {

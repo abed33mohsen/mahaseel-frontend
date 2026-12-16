@@ -15,7 +15,6 @@ const TABS = [
     { href: "/merchant/wallet", key: "wallet" },
     { href: "/merchant/bank-accounts", key: "bank" },
 ];
-/** Signed-in merchants only; everyone else gets a pointer to the account page. */
 export default function MerchantShell({ children }) {
     const t = useT(dict);
     const ready = useRequireAuth();

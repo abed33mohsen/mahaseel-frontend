@@ -115,7 +115,7 @@ function Wizard({ userId }) {
         try {
             created = await createProduct(buildProductPayload(values));
             completed.current = true;
-            try { localStorage.removeItem(storageKey); } catch { /* Creation still succeeded. */ }
+            try { localStorage.removeItem(storageKey); } catch { /* لا نوقف باقي العملية عند فشل هذه الخطوة. */ }
             void qc.invalidateQueries({ queryKey: ["merchant-products"] });
             if (files.length && created?.id) await uploadProductMedia(created.id, files.map((item) => item.file));
             if (!created?.id && files.length) { setRecoveryId("list"); setError(t("mediaUploadFailed")); return; }

@@ -2,7 +2,6 @@
 import { useT } from "@/lib/i18n/LocaleProvider";
 import { ApiError } from "./api-client";
 import dict from "./errors.translations";
-/** Turns any thrown value into a translated message. `overrides` lets a form say what a given status means for it. */
 export function useApiError() {
     const t = useT(dict);
     return (err, overrides = {}) => {

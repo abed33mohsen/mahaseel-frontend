@@ -49,7 +49,6 @@ function prepareEnvironment(root, backend) {
   const secret = () => crypto.randomBytes(32).toString('hex');
   const databasePassword = infra.DB_PASSWORD || server.DB_PASSWORD || secret();
   const adminSecret = server.ADMIN_SECRET || client.ADMIN_SECRET || secret();
-  // Validate all templates before creating any files.
   for (const file of [path.join(root, '.env.infrastructure.example'), path.join(root, '.env.example'), path.join(backend, '.env.example')]) if (!fs.existsSync(file)) throw new Error('Missing setup template: ' + file);
   fillEnv(infrastructure, path.join(root, '.env.infrastructure.example'), { DB_PASSWORD: databasePassword });
   fillEnv(backendEnv, path.join(backend, '.env.example'), { DB_PASSWORD: databasePassword, ADMIN_SECRET: adminSecret, JWT_ACCESS_SECRET: secret(), JWT_REFRESH_SECRET: secret() });

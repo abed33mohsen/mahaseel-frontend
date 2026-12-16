@@ -2,7 +2,7 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Shared palette: violet primary, lavender surfaces, rose alerts, amber pending states. */
+/* ألوان المشروع الأساسية. */
 :root {
   --paper: #f7f5fc;
   --surface: #ffffff;
@@ -100,7 +100,7 @@
   .btn-line {
     @apply border border-line bg-surface text-ink;
   }
-  /* Shared motion for compact controls without changing their size or layout. */
+  /* حركة الأزرار الصغيرة. */
   .icon-btn,
   .interactive-chip {
     -webkit-tap-highlight-color: transparent;
@@ -166,7 +166,7 @@
       scale: none !important;
     }
   }
-  /* Sweeping highlight and decorative arrow for selected calls to action. */
+  /* لمعة وسهم لأزرار الإجراءات. */
   .btn-featured {
     position: relative;
     isolation: isolate;
@@ -238,7 +238,7 @@
   .input {
     @apply h-12 w-full rounded-xl border border-line bg-surface px-4 text-ink transition-colors placeholder:text-muted/70 hover:border-grove/60 focus:border-grove aria-[invalid=true]:border-pomegranate;
   }
-  /* Furrow lines for the auth side panel; tinted from the panel's own text colour so it works in both themes. */
+  /* خطوط خلفية لوحة الدخول. */
   .furrows {
     background-image: repeating-linear-gradient(105deg, transparent 0 34px, color-mix(in oklab, var(--on-solid) 9%, transparent) 34px 36px);
   }
@@ -251,7 +251,7 @@
   padding-inline: 1.25rem;
 }
 
-/* Numbers, prices, codes: always LTR + tabular, even inside RTL text. */
+/* نعرض الأرقام والأسعار من اليسار لليمين. */
 .figure {
   font-variant-numeric: tabular-nums;
   direction: ltr;
@@ -259,7 +259,7 @@
   white-space: nowrap;
 }
 
-/* Theme swap: no element animates its colour mid-switch. */
+/* نوقف الحركة أثناء تبديل الثيم. */
 html.theme-switching,
 html.theme-switching *,
 html.theme-switching *::before,
@@ -267,7 +267,7 @@ html.theme-switching *::after {
   transition: none !important;
 }
 
-/* Native <dialog> modals (filters sheet): freeze the page behind them. */
+/* نمنع تمرير الصفحة أثناء فتح النافذة. */
 body:has(dialog[open]) {
   overflow: hidden;
 }

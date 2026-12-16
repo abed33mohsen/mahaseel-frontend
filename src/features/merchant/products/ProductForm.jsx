@@ -19,7 +19,6 @@ import { norm } from "@/features/orders/order-status";
 import { fetchFarms } from "../farms/farms-api";
 import dict from "./product-form.translations";
 import { createProduct, updateProduct } from "./products-api";
-/** The server's ceiling for an auction, in hours (30 days). */
 const MAX_AUCTION_HOURS = 720;
 export default function ProductForm({ product }) {
     const t = useT(dict);
@@ -100,8 +99,6 @@ export default function ProductForm({ product }) {
                 void qc.invalidateQueries({ queryKey: ["merchant-product", product.id] });
             }
             else {
-                // The end time is what the server stores. products-api derives the duration from it,
-                // so the two can't disagree.
                 const body = {
                     ...common,
                     farmId: v.farmId,
@@ -116,8 +113,6 @@ export default function ProductForm({ product }) {
             }
         }
         catch (err) {
-            // A 400 on create is most often a farm that stopped being approved. On edit it's a
-            // validation error, so it gets the generic message.
             setFormError(apiError(err, editing ? {} : { 400: t("farmNotApproved") }));
         }
         finally {

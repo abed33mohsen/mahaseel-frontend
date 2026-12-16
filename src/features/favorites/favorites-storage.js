@@ -5,7 +5,6 @@ const number = (value) => value === null || value === undefined || value === "" 
 function imageUrl(value) {
     try { const url = new URL(value); return ["http:", "https:"].includes(url.protocol) ? url.href : null; } catch { return null; }
 }
-/** Store a public display snapshot, never the entire API product response. */
 export function favoriteSnapshot(product) {
     const media = Array.isArray(product.media) ? product.media : [];
     const image = media.find((item) => String(item.mediaType).toLowerCase() !== "video" && item.url)?.url;

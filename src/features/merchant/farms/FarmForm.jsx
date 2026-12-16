@@ -10,7 +10,6 @@ import { useT } from "@/lib/i18n/LocaleProvider";
 import dict from "./farms.translations";
 import { createFarm, updateFarm } from "./farms-api";
 const PHONE = /^\+?[0-9][0-9\s-]{6,17}$/;
-/** Empty input is undefined, meaning "not given". Anything else must parse as a number. */
 const parseCoord = (s) => (s.trim() === "" ? undefined : Number(s));
 export default function FarmForm({ farm, justCreated }) {
     const t = useT(dict);
@@ -55,7 +54,6 @@ export default function FarmForm({ farm, justCreated }) {
             next.longitude = t("errNumber");
         else if (lng !== undefined && (lng < -180 || lng > 180))
             next.longitude = t("errLngRange");
-        // The server accepts the pair together or neither. Catch a lone value here.
         if (!next.latitude && !next.longitude && (lat === undefined) !== (lng === undefined)) {
             if (lat === undefined)
                 next.latitude = t("errCoordsPair");
@@ -67,8 +65,6 @@ export default function FarmForm({ farm, justCreated }) {
         setSaved(false);
         if (Object.keys(next).length)
             return;
-        // On edit, a cleared text field is sent as "" so the server clears it. Left undefined, the
-        // server keeps the old value. On create, empty means not given.
         const body = {
             name: v.name.trim(),
             displayName: v.displayName.trim(),

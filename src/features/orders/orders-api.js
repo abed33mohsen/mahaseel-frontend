@@ -7,7 +7,6 @@ export const fetchMyOrders = async (page) => normalizePage(await apiGet("/orders
 export const fetchOrder = async (id) => unwrap(await apiGet(`/orders/${id}`));
 export const cancelOrder = async (id) => unwrap(await apiDelete(`/orders/${id}/cancel`));
 export const confirmReceipt = async (id) => unwrap(await apiPut(`/orders/${id}/confirm`));
-/** Fallback when the order doesn't already carry its Stripe link (`order.payment.gatewayUrl`). */
 export async function startPayment(id) {
     const res = unwrap(await apiPost(`/payments/orders/${id}/initiate`));
     if (!res.paymentUrl)

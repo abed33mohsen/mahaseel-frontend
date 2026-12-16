@@ -1,6 +1,5 @@
 "use client";
 import { Star } from "lucide-react";
-/** Read-only when `onChange` is omitted. Labels are just "n / 5" so they need no translation. */
 export default function StarRating({ value, onChange, size = "size-5" }) {
     const stars = [1, 2, 3, 4, 5];
     if (!onChange) {

@@ -1,7 +1,3 @@
-/**
- * Each section owns one dictionary file: `export default defineDict({ ar: {...}, en: {...} })`.
- * `en` must define exactly the keys of `ar` — a missing or extra key is a compile error.
- */
 export function defineDict(d) {
     return d;
 }

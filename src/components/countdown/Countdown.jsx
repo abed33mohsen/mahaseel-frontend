@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useT } from "@/lib/i18n/LocaleProvider";
 import dict from "./countdown.translations";
 const pad = (n) => String(n).padStart(2, "0");
-/** Ticks on the client only, so server and client markup never disagree. */
 export default function Countdown({ endAt, className = "" }) {
     const t = useT(dict);
     const [left, setLeft] = useState(null);

@@ -1,5 +1,4 @@
 export { API_BASE } from "./api-config.js";
-/** status 0 = the request never reached the server. */
 export class ApiError extends Error {
     status;
     body;
@@ -22,7 +21,6 @@ export async function readBody(res) {
         return text;
     }
 }
-/** Nest errors carry `message: string | string[]`. */
 export function apiErrorFrom(res, data) {
     const m = isObj(data) ? data.message : null;
     return new ApiError(res.status, Array.isArray(m) ? m.join(", ") : typeof m === "string" ? m : res.statusText, data);

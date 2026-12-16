@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useSignedIn } from "@/features/auth/use-signed-in";
 export default function FooterNav({ links, authLinks, }) {
     const signedIn = useSignedIn();
-    // Signed-in users only get the marketplace link: no landing anchors, no login/signup.
     const items = signedIn
         ? links.filter((l) => l.href === "/market")
         : [...links, ...authLinks];

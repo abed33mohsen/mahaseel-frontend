@@ -20,7 +20,6 @@ async function load(id) {
         return await getProduct(id);
     }
     catch (e) {
-        // 400 = malformed UUID, 404 = missing / sold / inactive
         if (e instanceof ApiError && (e.status === 404 || e.status === 400))
             notFound();
         throw e;
@@ -47,7 +46,6 @@ export default async function ProductPage({ params }) {
     const priceLabel = auction ? (bid !== null ? t("currentBid") : t("startPrice")) : t("pricePerUnit", { unit: unitLabel(tu, p.unit) });
     const available = availableOf(p);
     const category = categoryName(p.category, locale);
-    // Deliberately not shown: driverName / driverPhone / merchantId come back on this public endpoint too.
     const facts = [
         { k: t("quantity"), v: `${fmtNum(available)} ${unitLabel(tu, p.unit)}` },
         { k: t("farm"), v: p.farm?.name },

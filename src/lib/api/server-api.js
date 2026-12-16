@@ -1,10 +1,6 @@
 import "server-only";
 import { ApiError, apiErrorFrom, readBody } from "./api-core";
 import { SERVER_API_BASE } from "./server-config";
-/**
- * Public GET for server components. No auth, no token refresh.
- * `revalidate` (seconds) caches the response; omit it for always-fresh data.
- */
 export async function serverGet(path, opts = {}) {
     let res;
     try {

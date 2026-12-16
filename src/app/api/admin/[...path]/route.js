@@ -1,10 +1,6 @@
 import { NextResponse } from "next/server";
 import { SERVER_API_BASE } from "@/lib/api/server-config";
-/**
- * Forwards /api/admin/<path> to <API_BASE>/admin/<path>. The browser's bearer token
- * goes through unchanged, so the backend still checks the user's role. The admin
- * secret is added here, on the server, and never returned.
- */
+// سر الإدارة ينضاف من السيرفر، والباك يفحص صلاحية المستخدم.
 async function forward(req, ctx) {
     const adminSecret = (process.env.ADMIN_SECRET ?? "").trim();
     if (!adminSecret) {

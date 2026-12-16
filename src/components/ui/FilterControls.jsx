@@ -20,7 +20,6 @@ export function TextFilter({ label, value, onChange, placeholder, type = "text" 
       <input type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={`${field} mt-1 block ${type === "date" ? "figure" : ""}`}/>
     </label>);
 }
-/** Applies on Enter / button press, so typing doesn't refetch on every keystroke. */
 export function SearchFilter({ label, buttonLabel, onSearch, placeholder }) {
     const [v, setV] = useState("");
     return (<form onSubmit={(e) => {

@@ -32,8 +32,6 @@ export default function AdminRatings() {
   const [status, setStatus] = useState("PENDING");
   const [page, setPage] = useState(1);
   const [deciding, setDeciding] = useState(null);
-  // FLAG_STATUS must match the backend's FlagStatus values (lowercase: pending, reviewed, dismissed,
-  // removed). The browser sends them as-is, and the list is read through norm(), which is case-blind.
   const flags = useAdminList(
     "flags",
     "/ratings/flags",
@@ -262,7 +260,6 @@ export default function AdminRatings() {
         busy={act.busy}
         onConfirm={async (note) => {
           if (!deciding) return;
-          // ReviewFlagDto: status (REVIEWED | DISMISSED | REMOVED), adminNotes ≤ 500. The server rejects PENDING.
           const ok = await act.run(() =>
             adminMutate("PATCH", `/ratings/flags/${deciding.flag.id}`, {
               status: FLAG_STATUS[deciding.decision],

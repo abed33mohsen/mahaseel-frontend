@@ -3,10 +3,6 @@ const toNum = (v) => {
     const n = typeof v === "string" && v.trim() === "" ? NaN : Number(v);
     return v === null || v === undefined || !Number.isFinite(n) ? null : n;
 };
-/**
- * Every object along the `{ data }` envelope chain, plus any `meta` object found on the way.
- * The API wraps responses, sometimes twice (`{ data: { data: [...], total } }`), so this walks down a few levels.
- */
 function layersOf(body) {
     const layers = [];
     let cur = body;
@@ -18,10 +14,6 @@ function layersOf(body) {
     }
     return layers;
 }
-/**
- * Accepts `{ items, total, ... }`, `{ data: [...], total }`, `{ data: { data: [...], total } }`, `{ data: { items } }`,
- * or a bare array. Anything else degrades to an empty page instead of crashing.
- */
 export function normalizePage(body, page, fallbackLimit) {
     const layers = layersOf(body);
     const field = (key) => layers.find((l) => l[key] !== undefined && l[key] !== null)?.[key];
@@ -41,7 +33,6 @@ export function normalizePage(body, page, fallbackLimit) {
         hasNext: typeof hasNext === "boolean" ? hasNext : current * limit < total,
     };
 }
-/** Plain arrays, or `{ items }` / `{ data }` wrappers, including one level of double wrapping. */
 export function asList(body) {
     if (Array.isArray(body))
         return body;

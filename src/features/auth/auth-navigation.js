@@ -1,4 +1,4 @@
-/** Accept only navigation paths that remain on this site after URL normalization. */
+// نسمح بالرجوع لصفحات داخل الموقع فقط.
 export function safeNext(value) {
     if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || /[\\\u0000-\u001f\u007f]/.test(value)) return null;
     try {

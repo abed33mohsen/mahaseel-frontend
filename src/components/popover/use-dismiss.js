@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-/** Close a dropdown on outside click or Escape. Attach the returned ref to the wrapper holding trigger + panel. */
 export function useDismiss(open, close) {
     const ref = useRef(null);
     useEffect(() => {

@@ -33,7 +33,7 @@ export default function PaymentsPage() {
                       <p className="line-clamp-1 font-medium">{p.order?.product?.name ?? t("deletedProduct")}</p>
                       <p className="text-sm text-muted">{p.paidAt ? t("paidOn", { date: fmtDate(p.paidAt, locale) }) : t("createdOn", { date: fmtDate(p.createdAt, locale) })}</p>
                     </div>
-                    {/* Every amount in the app is shown in the app currency (ILS, set on the payment row). Money formats it the same way everywhere. */}
+                    { }
                     <Money value={num(p.amount)} className="font-display text-xl font-bold"/>
                     <Badge tone={TONE[st] ?? "wait"}>{st in TONE ? t(st) : t("UNKNOWN")}</Badge>
                     {orderId && (<Link href={`/orders/${orderId}`} className="btn btn-line h-9 px-4">

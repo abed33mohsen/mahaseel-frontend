@@ -11,10 +11,6 @@ import { useApiError } from "@/lib/api/use-api-error";
 import { useT } from "@/lib/i18n/LocaleProvider";
 import dict from "./ratings.translations";
 import { flagRating, updateRating } from "./ratings-api";
-/**
- * Values match the backend's FlagReason enum (rating.entity.ts). The server rejects any other
- * value with 400, so change these only together with the enum.
- */
 const FLAG_REASONS = [
     { value: "fake", label: "reasonFake" },
     { value: "offensive", label: "reasonOffensive" },
@@ -53,7 +49,6 @@ function EditForm({ rating, onClose }) {
             onClose();
         }
         catch (err) {
-            // 409: the rating is under review. The default 409 text says a record already exists, which is wrong here.
             setError(apiError(err, { 403: t("notAllowed"), 409: t("underReview") }));
             setBusy(false);
         }

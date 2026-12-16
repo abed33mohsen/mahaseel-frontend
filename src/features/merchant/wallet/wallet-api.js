@@ -8,5 +8,4 @@ export const fetchWallet = async () => {
 };
 export const fetchTransactions = async (page) => normalizePage(await apiGet("/wallet/transactions", { page, limit: TX_PAGE_SIZE }), page, TX_PAGE_SIZE);
 export const fetchWithdrawals = async () => asList(await apiGet("/wallet/withdrawals"));
-/** WithdrawDto: amount ≥ 1, bankAccountId (uuid), notes optional. */
 export const requestWithdrawal = (b) => apiPost("/wallet/withdraw", { ...b, notes: b.notes?.trim() || undefined });

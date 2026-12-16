@@ -13,7 +13,7 @@ function read() {
 function apply(theme) {
     const root = document.documentElement;
     const dark = theme === "dark" || (theme === "system" && media().matches);
-    root.classList.add("theme-switching"); // suspends transitions so nothing lags behind the swap
+    root.classList.add("theme-switching");
     root.classList.toggle("dark", dark);
     root.style.colorScheme = dark ? "dark" : "light";
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
@@ -39,7 +39,7 @@ export function subscribe(onChange) {
     };
     const onStorage = (e) => {
         if (e.key === THEME_KEY || e.key === null) {
-            apply(read()); // another tab changed the theme
+            apply(read());
             onChange();
         }
     };

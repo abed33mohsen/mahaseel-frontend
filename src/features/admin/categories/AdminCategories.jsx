@@ -18,7 +18,6 @@ import adminDict from "../admin.translations";
 import { adminForm, adminGet, adminMutate, useAdminAction } from "../admin-api";
 import dict from "./categories.translations";
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-/** CreateCategoryDto / UpdateCategoryDto: nameAr, nameEn (2–100), slug (a-z0-9-), parentId, sortOrder ≥ 0, isActive. */
 function CategoryForm({ editing, roots, onDone }) {
   const t = useT(dict);
   const ta = useT(adminDict);
@@ -57,7 +56,7 @@ function CategoryForm({ editing, roots, onDone }) {
         : adminMutate("POST", "/categories", body),
     );
     if (ok) {
-      void qc.invalidateQueries({ queryKey: ["categories"] }); // the public tree
+      void qc.invalidateQueries({ queryKey: ["categories"] });
       onDone();
     }
   }
@@ -148,8 +147,7 @@ export default function AdminCategories() {
   const qc = useQueryClient();
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
-  // The admin list. The public /categories hides inactive categories, which would leave an admin
-  // with no way to show a hidden one again.
+  // قائمة الإدارة تشمل التصنيفات المخفية حتى يمكن تفعيلها.
   const q = useQuery({
     queryKey: ["admin", "categories"],
     queryFn: () => loadCategoryTree((p) => adminGet(p), { activeOnly: false }),
@@ -351,8 +349,6 @@ export default function AdminCategories() {
         onConfirm={async () => {
           if (!deleting) return;
           await run(() => adminMutate("DELETE", `/categories/${deleting.id}`));
-          // Close either way. A refusal (the category still has products) shows above the table,
-          // and an open dialog would have hidden it.
           setDeleting(null);
         }}
         onClose={() => !act.busy && setDeleting(null)}

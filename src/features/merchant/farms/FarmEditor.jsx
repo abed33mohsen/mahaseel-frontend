@@ -21,8 +21,6 @@ export default function FarmEditor({ id, justCreated }) {
     const t = useT(dict);
     const qc = useQueryClient();
     const q = useQuery({ queryKey: ["farm", id], queryFn: () => fetchFarm(id) });
-    // Documents have their own query. Their signed links expire, so the list is refetched
-    // on every visit and never cached as stale.
     const docs = useQuery({ queryKey: ["farm-docs", id], queryFn: () => fetchFarmDocuments(id), staleTime: 0 });
     const refreshFarm = () => qc.invalidateQueries({ queryKey: ["farm", id] });
     const refreshDocs = () => qc.invalidateQueries({ queryKey: ["farm-docs", id] });

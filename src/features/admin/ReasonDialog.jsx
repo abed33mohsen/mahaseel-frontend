@@ -31,8 +31,7 @@ function Form({ body, confirmLabel, minLength = 0, danger, busy, onConfirm, onCl
 }
 export default function ReasonDialog({ open, title, onClose, busy, ...rest }) {
     return (<Dialog open={open} title={title} onClose={onClose} busy={busy}>
-      {/* Dialog already renders its children only while open, so this guard is redundant. It stays as
-            a safeguard: the reason box starts empty each time the dialog opens. */}
+      { }
       {open && <Form {...rest} busy={busy} onClose={onClose}/>}
     </Dialog>);
 }

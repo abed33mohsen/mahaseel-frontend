@@ -6,7 +6,6 @@ export async function getServerLocale() {
     const value = (await cookies()).get(LOCALE_COOKIE)?.value;
     return isLocale(value) ? value : DEFAULT_LOCALE;
 }
-/** Server-component `t()` for one section's dictionary. */
 export async function getT(dict) {
     return makeT(dict, await getServerLocale());
 }

@@ -2,7 +2,6 @@ import "server-only";
 import { isObj } from "@/lib/api/api-core";
 import { serverGet } from "@/lib/api/server-api";
 import { num } from "@/features/market/product-format";
-/** Public `GET /users/:id/profile` (safe fields only). Null when missing or unreadable. */
 export async function getSellerProfile(id) {
     try {
         const body = await serverGet(`/users/${encodeURIComponent(id)}/profile`, { revalidate: 60 });

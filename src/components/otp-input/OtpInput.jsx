@@ -19,7 +19,7 @@ export default function OtpInput({ value, onChange, onComplete, label, length = 
         const digits = raw.replace(/\D/g, "");
         if (!digits)
             return;
-        const at = Math.min(i, value.length); // digits are always filled left to right
+        const at = Math.min(i, value.length);
         const next = (value.slice(0, at) + digits).slice(0, length);
         commit(next);
         focus(next.length);
@@ -36,7 +36,7 @@ export default function OtpInput({ value, onChange, onComplete, label, length = 
         }
         else if (e.key === "ArrowLeft") {
             e.preventDefault();
-            focus(i - 1); // boxes are laid out left-to-right in both languages
+            focus(i - 1);
         }
         else if (e.key === "ArrowRight") {
             e.preventDefault();
@@ -54,7 +54,7 @@ export default function OtpInput({ value, onChange, onComplete, label, length = 
     return (<div role="group" aria-label={label} onPaste={onPaste} className="flex justify-between gap-2 [direction:ltr] sm:gap-3">
       {Array.from({ length }, (_, i) => (<input key={i} ref={(el) => {
                 refs.current[i] = el;
-            }} value={value[i] ?? ""} onChange={(e) => onInput(i, e.target.value)} onKeyDown={(e) => onKeyDown(i, e)} onFocus={(e) => e.target.select()} inputMode="numeric" autoComplete={i === 0 ? "one-time-code" : "off"} maxLength={length} // lets a full SMS/autofill code arrive in one box
+            }} value={value[i] ?? ""} onChange={(e) => onInput(i, e.target.value)} onKeyDown={(e) => onKeyDown(i, e)} onFocus={(e) => e.target.select()} inputMode="numeric" autoComplete={i === 0 ? "one-time-code" : "off"} maxLength={length} /* نوزّع الرمز على الخانات عند لصقه كاملًا. */
          disabled={disabled} aria-label={t("digit", { n: i + 1, total: length })} aria-invalid={invalid ? true : undefined} className="input figure h-14 min-w-0 flex-1 px-0 text-center font-display text-2xl font-bold"/>))}
     </div>);
 }

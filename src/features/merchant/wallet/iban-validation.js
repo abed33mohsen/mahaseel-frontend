@@ -1,6 +1,3 @@
-// Save next to BankAccounts.tsx. The backend uses IsIBAN, which checks the mod-97 digit.
-// A length-only check lets invalid numbers through.
-/** Strips spaces, upper-cases, and checks the ISO 13616 mod-97 digit. */
 export function normalizeIban(raw) {
     return raw.replace(/\s+/g, "").toUpperCase();
 }
@@ -8,8 +5,6 @@ export function isValidIban(raw) {
     const iban = normalizeIban(raw);
     if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(iban))
         return false;
-    // Move the country code and check digits to the end, then map each letter to 10–35.
-    // The result mod 97 must be 1.
     const rearranged = iban.slice(4) + iban.slice(0, 4);
     let remainder = 0;
     for (const ch of rearranged) {

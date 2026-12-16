@@ -4,7 +4,6 @@ import { apiGet } from "@/lib/api/api-client";
 import { connectNamespace } from "@/lib/socket";
 import { useAuthStore } from "@/stores/auth-store";
 
-/** Authenticated viewers receive shared prices; bidding remains an HTTP action. */
 export function useAuctionSocket(productId, enabled, h) {
     const handlers = useRef(h);
     useEffect(() => { handlers.current = h; });
@@ -19,14 +18,12 @@ export function useAuctionSocket(productId, enabled, h) {
             setLive(false);
             if (refreshRequested) return;
             refreshRequested = true;
-            // The existing HTTP client refreshes expired tokens or clears revoked sessions.
             void apiGet("/notifications/unread/count").catch(() => undefined);
         };
         socket.on("connect", () => {
             setLive(false);
             socket.timeout(7000).emit("join_auction", { productId }, (error, reply) => {
                 if (!active || !socket.connected || error || reply?.joined !== true || reply.productId !== productId) return;
-                // Restore current price after reconnecting instead of retaining missed state.
                 handlers.current.onBid({ productId, currentBid: reply.currentBid });
                 setLive(true);
                 if (reply.closed) handlers.current.onClosed();

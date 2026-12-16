@@ -19,7 +19,6 @@ export default function Field({ label, error, hint, ltr, labelEnd, type, classNa
       </div>
       <div className="relative">
         <input id={id} type={isPassword && shown ? "text" : type} aria-invalid={error ? true : undefined} aria-describedby={describedBy} 
-    // `direction` as CSS (not a dir attribute) keeps the rtl:/ltr: variants keyed to the page direction.
     className={`input ${forceLtr ? "[direction:ltr] rtl:text-right" : ""} ${isPassword ? "ltr:pr-12 rtl:pl-12" : ""} ${className}`} {...rest}/>
         {isPassword && (<button type="button" onClick={() => setShown((v) => !v)} aria-label={shown ? t("hide") : t("show")} aria-pressed={shown} className="absolute inset-y-0 end-0 grid w-12 place-items-center text-muted transition-colors hover:text-ink">
             {shown ? <EyeOff className="size-4" aria-hidden="true"/> : <Eye className="size-4" aria-hidden="true"/>}

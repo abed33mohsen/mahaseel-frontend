@@ -208,7 +208,6 @@ function AdminOrdersBody() {
                     header: t("colMerchant"),
                     cell: (o) => o.merchant?.fullName ?? "—",
                   },
-                  // Before acceptance there is no final price, so the offered price is shown.
                   {
                     key: "t",
                     header: t("colTotal"),
@@ -334,7 +333,7 @@ function AdminOrdersBody() {
         )}
       </Dialog>
 
-      {/* Both actions need a reason. The server requires one, and an empty field would fail with 400. */}
+      { }
       <ReasonDialog
         open={dlg?.kind === "cancel"}
         title={t("cancelTitle")}

@@ -51,8 +51,6 @@ export default function ProductsList() {
         },
         onError: (e) => {
             setRemoving(null);
-            // 409: the product has open orders or bids. The default 409 text says a record
-            // already exists, which is wrong here.
             setError(apiError(e, { 400: t("actionFailed"), 404: t("actionFailed"), 409: t("hasOpenOrders") }));
         },
     });
@@ -72,7 +70,6 @@ export default function ProductsList() {
             relist.mutate({ id: p.id });
             return;
         }
-        // A fixed-price product needs a new quantity to go back on sale.
         setRelisting(p);
         setRelistQty(String(num(p.quantity) ?? ""));
         setRelistError(null);

@@ -8,7 +8,6 @@ import { num } from "../product-format";
 import ActionPanel from "./ProductActionPanel";
 import dict from "./detail.translations";
 import { useAuctionSocket } from "./use-auction-socket";
-/** The auction's price block, kept live over Socket.IO, with the bid form beneath it. */
 export default function AuctionBox({ id, merchantId, unit, available, startPrice, currentBid, endAt, ended, }) {
     const t = useT(dict);
     const [bid, setBid] = useState(currentBid);
@@ -16,9 +15,8 @@ export default function AuctionBox({ id, merchantId, unit, available, startPrice
     const [closed, setClosed] = useState(ended);
     const live = useAuctionSocket(id, !closed, {
         onBid: (u) => {
-            // Socket values can arrive as strings, so each one is normalised to a number.
             if (u.currentBid !== undefined)
-                setBid(num(u.currentBid)); // a withdrawal can fall back to null
+                setBid(num(u.currentBid));
             else if (u.amount !== undefined)
                 setBid(num(u.amount));
             if (u.totalBids !== undefined)
@@ -26,8 +24,6 @@ export default function AuctionBox({ id, merchantId, unit, available, startPrice
         },
         onClosed: () => setClosed(true),
     });
-    // The server closes the auction when it ends, but its event can arrive late. The clock is checked too.
-    // This polls rather than using a timer: setTimeout overflows past about 24.8 days.
     useEffect(() => {
         if (closed || !endAt)
             return;
@@ -70,8 +66,7 @@ export default function AuctionBox({ id, merchantId, unit, available, startPrice
         </div>)}
 
       {!closed && (<div className="mt-6 border-t border-line pt-6">
-          <ActionPanel id={id} merchantId={merchantId} auction unit={unit} available={available} unitPrice={null} floor={shown} 
-        // A current bid must be beaten. Without one, the first bid may equal the start price.
+          <ActionPanel id={id} merchantId={merchantId} auction unit={unit} available={available} unitPrice={null} floor={shown}
         floorStrict={bid !== null} onBidPlaced={(n) => setBid(n)}/>
         </div>)}
     </section>);

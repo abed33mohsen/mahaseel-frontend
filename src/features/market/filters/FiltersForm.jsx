@@ -119,7 +119,6 @@ function Form({ categories, onDone }) {
       </div>
     </form>);
 }
-/** Remounts only when the filter params change in the URL (not while the search box is typed in). */
 export default function FiltersPanel(props) {
     const sp = useSearchParams();
     const key = FILTER_KEYS.map((k) => sp.get(k) ?? "").join("|");

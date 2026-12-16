@@ -20,12 +20,12 @@ function VerifyFormBody() {
     const given = useSearchParams().get("email") ?? "";
     const [email, setEmail] = useState(given);
     const [code, setCode] = useState("");
-    const [attempt, setAttempt] = useState(0); // remounts the code boxes after a failure
+    const [attempt, setAttempt] = useState(0);
     const [emailError, setEmailError] = useState();
     const [error, setError] = useState(null);
     const [info, setInfo] = useState(null);
     const [busy, setBusy] = useState(false);
-    const [wait, setWait] = useCooldown(30); // a code was just sent when we arrive from sign-up
+    const [wait, setWait] = useCooldown(30);
     async function submit(value = code) {
         if (busy)
             return;

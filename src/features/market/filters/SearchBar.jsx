@@ -11,9 +11,7 @@ function SearchBarBody() {
     const update = useMarketNav();
     const urlQ = useSearchParams().get("q") ?? "";
     const [value, setValue] = useState(urlQ);
-    /** The query this box last wrote to the URL. Lets the box tell its own URL update apart from an outside change. */
     const pushed = useRef(urlQ);
-    // Pushes the box's value to the URL 400 ms after the last keystroke.
     useEffect(() => {
         const id = setTimeout(() => {
             const v = value.trim();
@@ -24,9 +22,6 @@ function SearchBarBody() {
         }, 400);
         return () => clearTimeout(id);
     }, [value, update]);
-    // Follows the URL only when it changes to something this box didn't write. The old code
-    // always followed it, so a push that landed while the user was still typing overwrote the
-    // newer keystrokes, and the box jumped back.
     useEffect(() => {
         if (urlQ === pushed.current)
             return;

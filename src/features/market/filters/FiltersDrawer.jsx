@@ -4,7 +4,6 @@ import { SlidersHorizontal, X } from "lucide-react";
 import { useT } from "@/lib/i18n/LocaleProvider";
 import dict from "./filters.translations";
 import FiltersPanel from "./FiltersForm";
-/** Mobile bottom sheet on a native <dialog>: focus trap, Esc to close and inert background come built in. */
 export default function FiltersDrawer({ categories }) {
     const t = useT(dict);
     const ref = useRef(null);
@@ -14,7 +13,7 @@ export default function FiltersDrawer({ categories }) {
         {t("filters")}
       </button>
 
-      <dialog ref={ref} aria-label={t("filters")} onClick={(e) => e.target === ref.current && ref.current?.close()} // a click on the backdrop lands on the dialog itself
+      <dialog ref={ref} aria-label={t("filters")} onClick={(e) => e.target === ref.current && ref.current?.close()}
      className="m-0 mt-auto mb-0 max-h-[88dvh] w-full max-w-full overflow-y-auto rounded-t-3xl border-t border-line bg-paper p-0 text-ink backdrop:bg-black/50">
         <div className="p-5">
           <div className="mb-5 flex items-center justify-between">

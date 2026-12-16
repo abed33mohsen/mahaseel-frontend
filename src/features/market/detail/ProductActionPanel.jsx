@@ -15,10 +15,6 @@ import { placeBid, placeOrder } from "../market-actions";
 import unitsDict, { unitLabel } from "../units.translations";
 import dict from "./detail.translations";
 const round2 = (n) => Math.round(n * 100) / 100;
-/**
- * The backend takes the buyer's TOTAL as `offeredPrice`. The server must compute the total from the
- * listing and ignore this value, which is backend item B1. This client value is the displayed total only.
- */
 export const orderTotal = (unitPrice, qty) => Math.max(1, round2(unitPrice * qty));
 export default function ActionPanel({ id, merchantId, auction, unit, available, unitPrice, floor, floorStrict = false, onBidPlaced, }) {
     const t = useT(dict);
@@ -59,8 +55,6 @@ export default function ActionPanel({ id, merchantId, auction, unit, available, 
     if (user?.role && user.role !== "BUYER")
         return <Alert tone="error">{t("buyersOnly")}</Alert>;
 
-    // The smallest bid the form accepts. Strictly above a current bid, which is stored to the cent. Equal to
-    // the start price when there are no bids.
     const minBid = auction && floor !== null
         ? floorStrict
             ? round2(floor + 0.01)
@@ -92,7 +86,7 @@ export default function ActionPanel({ id, merchantId, auction, unit, available, 
             }
             else {
                 if (unitPrice === null)
-                    return; // guarded above
+                    return;
                 await placeOrder({
                     productId: id,
                     quantity: n,

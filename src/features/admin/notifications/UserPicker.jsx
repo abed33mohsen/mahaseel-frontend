@@ -8,7 +8,7 @@ const nameOf = (u) => u.fullName || u.phone || u.email || u.id;
 export default function UserPicker({ value, onChange, labels }) {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
-  // Wait 300 ms after typing stops, so each keystroke doesn't hit the API.
+  // ننتظر توقف الكتابة قبل إرسال البحث.
   useEffect(() => {
     const id = setTimeout(() => setQ(text.trim()), 300);
     return () => clearTimeout(id);

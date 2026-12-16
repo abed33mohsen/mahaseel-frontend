@@ -5,7 +5,6 @@ import { cld } from "@/lib/cloudinary";
 import { getT } from "@/lib/i18n/server-locale";
 import { getSellerProfile } from "@/features/sellers/seller-api";
 import dict from "./seller.translations";
-/** Public seller summary. Renders nothing if the profile can't be read. */
 export default async function SellerCard({ merchantId }) {
     if (!merchantId)
         return null;

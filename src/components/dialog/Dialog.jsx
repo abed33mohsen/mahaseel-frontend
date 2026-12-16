@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useId, useRef } from "react";
-/** Native <dialog>: focus trap, Esc and inert background for free. Children mount only while open (fresh state each time). */
 export default function Dialog({ open, title, onClose, busy, wide, children }) {
     const ref = useRef(null);
     const titleId = useId();

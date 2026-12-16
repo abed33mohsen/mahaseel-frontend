@@ -8,7 +8,6 @@ import unitsDict, { unitLabel } from "../units.translations";
 import { isMethod } from "../market-query";
 import dict from "./filters.translations";
 import { useMarketNav } from "./use-market-nav";
-/** The filters in force, each removable, so the mobile sheet's choices stay visible. */
 function ActiveFiltersBody({ categories }) {
     const t = useT(dict);
     const tu = useT(unitsDict);
@@ -28,8 +27,6 @@ function ActiveFiltersBody({ categories }) {
             text: isMethod(sale, SALE_METHOD.FIXED) ? t("fixed") : t("auction"),
             clear: { saleMethod: undefined },
         });
-    // A category outside the loaded list still filters the results. Showing a chip keeps that filter
-    // visible and removable.
     if (cat)
         chips.push({
             id: "c",

@@ -27,12 +27,9 @@ export default function Broadcast() {
   const [error, setError] = useState(null);
   const [confirming, setConfirming] = useState(false);
   const [result, setResult] = useState(null);
-  // Filled by the send callback. Reading a local variable there would make TypeScript narrow it
-  // to null, and the result check after the call would not compile.
   const received = useRef(null);
   const set = (k) => (e) => setV((s) => ({ ...s, [k]: e.target.value }));
   const idList = picked.map((u) => u.id);
-  // BroadcastNotificationDto needs `title` and `body` (2+ chars): fall back to the other language
   const title = (v.titleEn || v.titleAr).trim();
   const body = (v.bodyEn || v.bodyAr).trim();
   function review() {

@@ -1,7 +1,7 @@
 import Money from "@/components/Money";
 import { getT } from "@/lib/i18n/server-locale";
 import dict from "./merchants.translations";
-const HOLD_DAYS = 3; // backend default (WALLET_HOLD_DAYS) — wire to the API later
+const HOLD_DAYS = 3;
 export default async function Merchants() {
     const t = await getT(dict);
     const points = [

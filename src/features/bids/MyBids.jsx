@@ -29,7 +29,6 @@ export default function MyBids() {
     const [error, setError] = useState(null);
     const q = useQuery({
         queryKey: ["my-bids"],
-        // Standing bids only. Won, lost and withdrawn bids are history with nothing to act on.
         queryFn: async () => asList(await apiGet("/auctions/bids/mine")).filter((b) => norm(b.status) === "ACTIVE"),
         enabled: ready,
         refetchInterval: 15_000,
@@ -43,8 +42,6 @@ export default function MyBids() {
         },
         onError: (e) => {
             setWithdrawing(null);
-            // 409: the server refused because this is the highest bid. The default 409 text says the
-            // system is busy, which is misleading here.
             setError(apiError(e, { 400: t("failed"), 404: t("failed"), 409: t("topBid") }));
         },
     });
@@ -59,7 +56,6 @@ export default function MyBids() {
                     const p = b.product;
                     const mine = num(b.amount) ?? 0;
                     const top = num(p?.currentBid);
-                    // Known only when the current bid is in the response. Without it, the server's answer decides.
                     const leading = top !== null && mine >= top;
                     const img = p ? coverOf(p) : null;
                     return (<li key={b.id} className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 sm:flex-row sm:items-center">
