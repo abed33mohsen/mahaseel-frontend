@@ -15,33 +15,82 @@ import { useRequireAuth } from "@/features/auth/use-require-auth";
 import { num } from "@/features/market/product-format";
 import { norm } from "@/features/orders/order-status";
 import dict from "./payments.translations";
-const TONE = { PENDING: "pay", PROCESSING: "go", PAID: "done", FAILED: "stop", REFUNDED: "stop" };
+const TONE = {
+  PENDING: "pay",
+  PROCESSING: "go",
+  PAID: "done",
+  FAILED: "stop",
+  REFUNDED: "stop",
+};
 export default function PaymentsPage() {
-    const ready = useRequireAuth();
-    const t = useT(dict);
-    const { locale } = useLocale();
-    const q = useQuery({ queryKey: ["payments"], queryFn: async () => asList(await apiGet("/payments")), enabled: ready });
-    return (<div className="wrap py-10 lg:py-14">
-      <PageHead title={t("histTitle")} sub={t("histSub")}/>
-      {ready && (<QueryState q={q} isEmpty={(d) => d.length === 0} empty={<EmptyState icon={CreditCard} title={t("histEmpty")} hint={t("histEmptyHint")}/>}>
-          {(rows) => (<ul className="space-y-3">
+  const ready = useRequireAuth();
+  const t = useT(dict);
+  const { locale } = useLocale();
+  const q = useQuery({
+    queryKey: ["payments"],
+    queryFn: async () => asList(await apiGet("/payments")),
+    enabled: ready,
+  });
+  return (
+    <div className="wrap py-10 lg:py-14">
+      <PageHead title={t("histTitle")} sub={t("histSub")} />
+      {ready && (
+        <QueryState
+          q={q}
+          isEmpty={(d) => d.length === 0}
+          empty={
+            <EmptyState
+              icon={CreditCard}
+              title={t("histEmpty")}
+              hint={t("histEmptyHint")}
+            />
+          }
+        >
+          {(rows) => (
+            <ul className="space-y-3">
               {rows.map((p) => {
-                    const st = norm(p.status);
-                    const orderId = p.orderId ?? p.order?.id;
-                    return (<li key={p.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-4">
+                const st = norm(p.status);
+                const orderId = p.orderId ?? p.order?.id;
+                return (
+                  <li
+                    key={p.id}
+                    className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-4"
+                  >
                     <div className="min-w-0 flex-1">
-                      <p className="line-clamp-1 font-medium">{p.order?.product?.name ?? t("deletedProduct")}</p>
-                      <p className="text-sm text-muted">{p.paidAt ? t("paidOn", { date: fmtDate(p.paidAt, locale) }) : t("createdOn", { date: fmtDate(p.createdAt, locale) })}</p>
+                      <p className="line-clamp-1 font-medium">
+                        {p.order?.product?.name ?? t("deletedProduct")}
+                      </p>
+                      <p className="text-sm text-muted">
+                        {p.paidAt
+                          ? t("paidOn", { date: fmtDate(p.paidAt, locale) })
+                          : t("createdOn", {
+                              date: fmtDate(p.createdAt, locale),
+                            })}
+                      </p>
                     </div>
                     { }
-                    <Money value={num(p.amount)} className="font-display text-xl font-bold"/>
-                    <Badge tone={TONE[st] ?? "wait"}>{st in TONE ? t(st) : t("UNKNOWN")}</Badge>
-                    {orderId && (<Link href={`/orders/${orderId}`} className="btn btn-line h-9 px-4">
+                    <Money
+                      value={num(p.amount)}
+                      className="font-display text-xl font-bold"
+                    />
+                    <Badge tone={TONE[st] ?? "wait"}>
+                      {st in TONE ? t(st) : t("UNKNOWN")}
+                    </Badge>
+                    {orderId && (
+                      <Link
+                        href={`/orders/${orderId}`}
+                        className="btn btn-line h-9 px-4"
+                      >
                         {t("viewOrder")}
-                      </Link>)}
-                  </li>);
-                })}
-            </ul>)}
-        </QueryState>)}
-    </div>);
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </QueryState>
+      )}
+    </div>
+  );
 }

@@ -3,27 +3,18 @@ import { useT } from "@/lib/i18n/LocaleProvider";
 import { ApiError } from "./api-client";
 import dict from "./errors.translations";
 export function useApiError() {
-    const t = useT(dict);
-    return (err, overrides = {}) => {
-        if (!(err instanceof ApiError))
-            return t("unknown");
-        const own = overrides[err.status];
-        if (own)
-            return own;
-        if (err.status === 0)
-            return t("network");
-        if (err.status === 429)
-            return t("tooMany");
-        if (err.status === 409)
-            return t("conflict");
-        if (err.status === 401)
-            return t("unauthorized");
-        if (err.status === 403)
-            return t("forbidden");
-        if (err.status === 404)
-            return t("notFound");
-        if (err.status >= 500)
-            return t("server");
-        return t("invalid");
-    };
+  const t = useT(dict);
+  return (err, overrides = {}) => {
+    if (!(err instanceof ApiError)) return t("unknown");
+    const own = overrides[err.status];
+    if (own) return own;
+    if (err.status === 0) return t("network");
+    if (err.status === 429) return t("tooMany");
+    if (err.status === 409) return t("conflict");
+    if (err.status === 401) return t("unauthorized");
+    if (err.status === 403) return t("forbidden");
+    if (err.status === 404) return t("notFound");
+    if (err.status >= 500) return t("server");
+    return t("invalid");
+  };
 }

@@ -3,13 +3,13 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/stores/auth-store";
 export function useRequireAuth() {
-    const router = useRouter();
-    const pathname = usePathname();
-    const hydrated = useAuthStore((s) => s.hydrated);
-    const token = useAuthStore((s) => s.accessToken);
-    useEffect(() => {
-        if (hydrated && !token)
-            router.replace(`/login?next=${encodeURIComponent(pathname)}`);
-    }, [hydrated, token, router, pathname]);
-    return hydrated && !!token;
+  const router = useRouter();
+  const pathname = usePathname();
+  const hydrated = useAuthStore((s) => s.hydrated);
+  const token = useAuthStore((s) => s.accessToken);
+  useEffect(() => {
+    if (hydrated && !token)
+      router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+  }, [hydrated, token, router, pathname]);
+  return hydrated && !!token;
 }

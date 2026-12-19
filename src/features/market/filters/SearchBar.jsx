@@ -7,42 +7,65 @@ import { withSuspense } from "@/lib/with-suspense";
 import dict from "./filters.translations";
 import { useMarketNav } from "./use-market-nav";
 function SearchBarBody() {
-    const t = useT(dict);
-    const update = useMarketNav();
-    const urlQ = useSearchParams().get("q") ?? "";
-    const [value, setValue] = useState(urlQ);
-    const pushed = useRef(urlQ);
-    useEffect(() => {
-        const id = setTimeout(() => {
-            const v = value.trim();
-            if (v === pushed.current)
-                return;
-            pushed.current = v;
-            update({ q: v || undefined });
-        }, 400);
-        return () => clearTimeout(id);
-    }, [value, update]);
-    useEffect(() => {
-        if (urlQ === pushed.current)
-            return;
-        pushed.current = urlQ;
-        setValue(urlQ);
-    }, [urlQ]);
-    return (<form role="search" className="relative min-w-0 flex-1" onSubmit={(e) => {
-            e.preventDefault();
-            const v = value.trim();
-            pushed.current = v;
-            update({ q: v || undefined });
-        }}>
-      <Search className="pointer-events-none absolute inset-y-0 start-4 my-auto size-4 text-muted" aria-hidden="true"/>
-      <input type="text" enterKeyHint="search" value={value} maxLength={100} onChange={(e) => setValue(e.target.value)} placeholder={t("searchPlaceholder")} aria-label={t("searchLabel")} className="input h-14 rounded-2xl border-grove/20 ps-11 pe-11 text-base shadow-sm focus:ring-2 focus:ring-grove/15"/>
-      {value && (<button type="button" onClick={() => {
-                setValue("");
-                pushed.current = "";
-                update({ q: undefined });
-            }} aria-label={t("clearSearch")} className="absolute inset-y-0 end-0 grid w-11 place-items-center text-muted hover:text-ink">
-          <X className="size-4" aria-hidden="true"/>
-        </button>)}
-    </form>);
+  const t = useT(dict);
+  const update = useMarketNav();
+  const urlQ = useSearchParams().get("q") ?? "";
+  const [value, setValue] = useState(urlQ);
+  const pushed = useRef(urlQ);
+  useEffect(() => {
+    const id = setTimeout(() => {
+      const v = value.trim();
+      if (v === pushed.current) return;
+      pushed.current = v;
+      update({ q: v || undefined });
+    }, 400);
+    return () => clearTimeout(id);
+  }, [value, update]);
+  useEffect(() => {
+    if (urlQ === pushed.current) return;
+    pushed.current = urlQ;
+    setValue(urlQ);
+  }, [urlQ]);
+  return (
+    <form
+      role="search"
+      className="relative min-w-0 flex-1"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const v = value.trim();
+        pushed.current = v;
+        update({ q: v || undefined });
+      }}
+    >
+      <Search
+        className="pointer-events-none absolute inset-y-0 start-4 my-auto size-4 text-muted"
+        aria-hidden="true"
+      />
+      <input
+        type="text"
+        enterKeyHint="search"
+        value={value}
+        maxLength={100}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder={t("searchPlaceholder")}
+        aria-label={t("searchLabel")}
+        className="input h-14 rounded-2xl border-grove/20 ps-11 pe-11 text-base shadow-sm focus:ring-2 focus:ring-grove/15"
+      />
+      {value && (
+        <button
+          type="button"
+          onClick={() => {
+            setValue("");
+            pushed.current = "";
+            update({ q: undefined });
+          }}
+          aria-label={t("clearSearch")}
+          className="absolute inset-y-0 end-0 grid w-11 place-items-center text-muted hover:text-ink"
+        >
+          <X className="size-4" aria-hidden="true" />
+        </button>
+      )}
+    </form>
+  );
 }
 export default withSuspense(SearchBarBody);

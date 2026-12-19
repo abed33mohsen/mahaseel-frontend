@@ -12,111 +12,147 @@ import { useT } from "@/lib/i18n/LocaleProvider";
 import dict from "./ratings.translations";
 import { flagRating, updateRating } from "./ratings-api";
 const FLAG_REASONS = [
-    { value: "fake", label: "reasonFake" },
-    { value: "offensive", label: "reasonOffensive" },
-    { value: "irrelevant", label: "reasonIrrelevant" },
-    { value: "other", label: "reasonOther" },
+  { value: "fake", label: "reasonFake" },
+  { value: "offensive", label: "reasonOffensive" },
+  { value: "irrelevant", label: "reasonIrrelevant" },
+  { value: "other", label: "reasonOther" },
 ];
 const Buttons = ({ busy, label, onCancel }) => {
-    const t = useT(dict);
-    return (<div className="flex justify-end gap-2 pt-2">
-      <button type="button" onClick={onCancel} disabled={busy} className="btn btn-line">
+  const t = useT(dict);
+  return (
+    <div className="flex justify-end gap-2 pt-2">
+      <button
+        type="button"
+        onClick={onCancel}
+        disabled={busy}
+        className="btn btn-line"
+      >
         {t("cancel")}
       </button>
       <button type="submit" disabled={busy} className="btn btn-solid">
-        {busy && <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true"/>}
+        {busy && (
+          <Loader2
+            className="size-4 animate-spin motion-reduce:animate-none"
+            aria-hidden="true"
+          />
+        )}
         {label}
       </button>
-    </div>);
+    </div>
+  );
 };
 function EditForm({ rating, onClose }) {
-    const t = useT(dict);
-    const apiError = useApiError();
-    const qc = useQueryClient();
-    const [score, setScore] = useState(Number(rating.score) || 0);
-    const [comment, setComment] = useState(rating.comment ?? "");
-    const [error, setError] = useState(null);
-    const [busy, setBusy] = useState(false);
-    async function submit(e) {
-        e.preventDefault();
-        if (score < 1)
-            return setError(t("errScore"));
-        setBusy(true);
-        setError(null);
-        try {
-            await updateRating(rating.id, { score, comment });
-            await qc.invalidateQueries({ queryKey: ["ratings"] });
-            onClose();
-        }
-        catch (err) {
-            setError(apiError(err, { 403: t("notAllowed"), 409: t("underReview") }));
-            setBusy(false);
-        }
+  const t = useT(dict);
+  const apiError = useApiError();
+  const qc = useQueryClient();
+  const [score, setScore] = useState(Number(rating.score) || 0);
+  const [comment, setComment] = useState(rating.comment ?? "");
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+  async function submit(e) {
+    e.preventDefault();
+    if (score < 1) return setError(t("errScore"));
+    setBusy(true);
+    setError(null);
+    try {
+      await updateRating(rating.id, { score, comment });
+      await qc.invalidateQueries({ queryKey: ["ratings"] });
+      onClose();
+    } catch (err) {
+      setError(apiError(err, { 403: t("notAllowed"), 409: t("underReview") }));
+      setBusy(false);
     }
-    return (<form onSubmit={submit} noValidate className="space-y-4">
+  }
+  return (
+    <form onSubmit={submit} noValidate className="space-y-4">
       {error && <Alert tone="error">{error}</Alert>}
-      <StarRating value={score} onChange={setScore} size="size-7"/>
-      <TextAreaField label={t("comment")} maxLength={500} rows={4} value={comment} onChange={(e) => setComment(e.target.value)}/>
-      <Buttons busy={busy} label={t("save")} onCancel={onClose}/>
-    </form>);
+      <StarRating value={score} onChange={setScore} size="size-7" />
+      <TextAreaField
+        label={t("comment")}
+        maxLength={500}
+        rows={4}
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+      />
+      <Buttons busy={busy} label={t("save")} onCancel={onClose} />
+    </form>
+  );
 }
 function FlagForm({ rating, onClose }) {
-    const t = useT(dict);
-    const apiError = useApiError();
-    const [reason, setReason] = useState(FLAG_REASONS[0].value);
-    const [notes, setNotes] = useState("");
-    const [error, setError] = useState(null);
-    const [done, setDone] = useState(null);
-    const [busy, setBusy] = useState(false);
-    if (done) {
-        return (<div className="space-y-4">
-        <Alert tone="success">{done === "sent" ? t("reportDone") : t("reportAlready")}</Alert>
+  const t = useT(dict);
+  const apiError = useApiError();
+  const [reason, setReason] = useState(FLAG_REASONS[0].value);
+  const [notes, setNotes] = useState("");
+  const [error, setError] = useState(null);
+  const [done, setDone] = useState(null);
+  const [busy, setBusy] = useState(false);
+  if (done) {
+    return (
+      <div className="space-y-4">
+        <Alert tone="success">
+          {done === "sent" ? t("reportDone") : t("reportAlready")}
+        </Alert>
         <div className="flex justify-end">
           <button type="button" onClick={onClose} className="btn btn-solid">
             {t("cancel")}
           </button>
         </div>
-      </div>);
+      </div>
+    );
+  }
+  async function submit(e) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      await flagRating(rating.id, { reason, notes });
+      setDone("sent");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) setDone("already");
+      else setError(apiError(err, { 403: t("reportDenied") }));
+    } finally {
+      setBusy(false);
     }
-    async function submit(e) {
-        e.preventDefault();
-        setBusy(true);
-        setError(null);
-        try {
-            await flagRating(rating.id, { reason, notes });
-            setDone("sent");
-        }
-        catch (err) {
-            if (err instanceof ApiError && err.status === 409)
-                setDone("already");
-            else
-                setError(apiError(err, { 403: t("reportDenied") }));
-        }
-        finally {
-            setBusy(false);
-        }
-    }
-    return (<form onSubmit={submit} noValidate className="space-y-4">
+  }
+  return (
+    <form onSubmit={submit} noValidate className="space-y-4">
       <p className="text-sm text-muted">{t("reportHint")}</p>
       {error && <Alert tone="error">{error}</Alert>}
-      <SelectField label={t("reportReason")} value={reason} onChange={(e) => setReason(e.target.value)}>
-        {FLAG_REASONS.map((r) => (<option key={r.value} value={r.value}>
+      <SelectField
+        label={t("reportReason")}
+        value={reason}
+        onChange={(e) => setReason(e.target.value)}
+      >
+        {FLAG_REASONS.map((r) => (
+          <option key={r.value} value={r.value}>
             {t(r.label)}
-          </option>))}
+          </option>
+        ))}
       </SelectField>
-      <TextAreaField label={t("reportNotes")} maxLength={300} rows={3} value={notes} onChange={(e) => setNotes(e.target.value)}/>
-      <Buttons busy={busy} label={t("reportSend")} onCancel={onClose}/>
-    </form>);
+      <TextAreaField
+        label={t("reportNotes")}
+        maxLength={300}
+        rows={3}
+        value={notes}
+        onChange={(e) => setNotes(e.target.value)}
+      />
+      <Buttons busy={busy} label={t("reportSend")} onCancel={onClose} />
+    </form>
+  );
 }
 export function EditRatingDialog({ rating, onClose }) {
-    const t = useT(dict);
-    return (<Dialog open={!!rating} title={t("editTitle")} onClose={onClose}>
-      {rating && <EditForm rating={rating} onClose={onClose}/>}
-    </Dialog>);
+  const t = useT(dict);
+  return (
+    <Dialog open={!!rating} title={t("editTitle")} onClose={onClose}>
+      {rating && <EditForm rating={rating} onClose={onClose} />}
+    </Dialog>
+  );
 }
 export function FlagRatingDialog({ rating, onClose }) {
-    const t = useT(dict);
-    return (<Dialog open={!!rating} title={t("reportTitle")} onClose={onClose}>
-      {rating && <FlagForm rating={rating} onClose={onClose}/>}
-    </Dialog>);
+  const t = useT(dict);
+  return (
+    <Dialog open={!!rating} title={t("reportTitle")} onClose={onClose}>
+      {rating && <FlagForm rating={rating} onClose={onClose} />}
+    </Dialog>
+  );
 }

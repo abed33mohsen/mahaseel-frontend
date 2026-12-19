@@ -1,20 +1,48 @@
 export const ROLE = { MERCHANT: "merchant", BUYER: "buyer", ADMIN: "admin" };
 export const SALE_METHOD = { FIXED: "fixed", AUCTION: "auction" };
 export const DELIVERY_METHOD = { FROM_FARM: "from_farm", DRIVER: "driver" };
-export const DELIVERY_STATUS = { PREPARING: "PREPARING", READY_PICKUP: "READY_PICKUP", IN_DELIVERY: "IN_DELIVERY", DELIVERED: "DELIVERED" };
-export const ORDER_STATUS = { PENDING: "PENDING", AWAITING_PAYMENT: "AWAITING_PAYMENT", ACCEPTED: "ACCEPTED", COMPLETED: "COMPLETED", CANCELLED: "CANCELLED", REJECTED: "REJECTED", REFUNDED: "REFUNDED" };
-export const FARM_STATUS = { PENDING: "pending", APPROVED: "approved", REJECTED: "rejected", SUSPENDED: "suspended" };
-export const PRODUCT_STATUS = {
-    DRAFT: "draft",
-    PENDING_REVIEW: "pending_review",
-    ACTIVE: "active",
-    SOLD: "sold",
-    EXPIRED: "expired",
-    REJECTED: "rejected",
-    ARCHIVED: "archived",
-    INACTIVE: "in-active",
+export const DELIVERY_STATUS = {
+  PREPARING: "PREPARING",
+  READY_PICKUP: "READY_PICKUP",
+  IN_DELIVERY: "IN_DELIVERY",
+  DELIVERED: "DELIVERED",
 };
-export const WITHDRAWAL_STATUS = { PENDING: "pending", PROCESSING: "processing", COMPLETED: "completed", REJECTED: "rejected" };
+export const ORDER_STATUS = {
+  PENDING: "PENDING",
+  AWAITING_PAYMENT: "AWAITING_PAYMENT",
+  ACCEPTED: "ACCEPTED",
+  COMPLETED: "COMPLETED",
+  CANCELLED: "CANCELLED",
+  REJECTED: "REJECTED",
+  REFUNDED: "REFUNDED",
+};
+export const FARM_STATUS = {
+  PENDING: "pending",
+  APPROVED: "approved",
+  REJECTED: "rejected",
+  SUSPENDED: "suspended",
+};
+export const PRODUCT_STATUS = {
+  DRAFT: "draft",
+  PENDING_REVIEW: "pending_review",
+  ACTIVE: "active",
+  SOLD: "sold",
+  EXPIRED: "expired",
+  REJECTED: "rejected",
+  ARCHIVED: "archived",
+  INACTIVE: "in-active",
+};
+export const WITHDRAWAL_STATUS = {
+  PENDING: "pending",
+  PROCESSING: "processing",
+  COMPLETED: "completed",
+  REJECTED: "rejected",
+};
 export const NOTIFICATION_TYPE = { SYSTEM: "system" };
 export const FLAG_REASONS = ["abusive", "false", "spam", "other"];
-export const FLAG_STATUS = { PENDING: "pending", REVIEWED: "reviewed", DISMISSED: "dismissed", REMOVED: "removed" };
+export const FLAG_STATUS = {
+  PENDING: "pending",
+  REVIEWED: "reviewed",
+  DISMISSED: "dismissed",
+  REMOVED: "removed",
+};

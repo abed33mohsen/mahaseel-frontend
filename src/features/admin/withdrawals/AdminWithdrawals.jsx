@@ -20,220 +20,371 @@ import { withSuspense } from "@/lib/with-suspense";
 import { num } from "@/features/market/product-format";
 import { norm } from "@/features/orders/order-status";
 import adminDict from "../admin.translations";
-import { adminMutate, useAdminAction, useAdminList, useAdminQuery, } from "../admin-api";
+import {
+  adminMutate,
+  useAdminAction,
+  useAdminList,
+  useAdminQuery,
+} from "../admin-api";
 import dict from "./withdrawals.translations";
 const TONE = {
-    PENDING: "wait",
-    PROCESSING: "go",
-    COMPLETED: "done",
-    REJECTED: "stop",
+  PENDING: "wait",
+  PROCESSING: "go",
+  COMPLETED: "done",
+  REJECTED: "stop",
 };
 function StatusPill({ status }) {
-    const t = useT(dict);
-    const k = norm(status);
-    return (<Badge tone={TONE[k] ?? "wait"}>
-      {k in TONE
-            ? t(k)
-            : t("UNKNOWN")}
-    </Badge>);
+  const t = useT(dict);
+  const k = norm(status);
+  return (
+    <Badge tone={TONE[k] ?? "wait"}>{k in TONE ? t(k) : t("UNKNOWN")}</Badge>
+  );
 }
-function Review({ id, run, busy, onDone, }) {
-    const t = useT(dict);
-    const ta = useT(adminDict);
-    const q = useAdminQuery("withdrawal", `/withdrawals/${id}`);
-    const [note, setNote] = useState("");
-    const [confirming, setConfirming] = useState(false);
-    const spinner = (<Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true"/>);
-    return (<QueryState q={q} skeleton={<div className="h-48 animate-pulse rounded-2xl bg-line/60 motion-reduce:animate-none"/>}>
+function Review({ id, run, busy, onDone }) {
+  const t = useT(dict);
+  const ta = useT(adminDict);
+  const q = useAdminQuery("withdrawal", `/withdrawals/${id}`);
+  const [note, setNote] = useState("");
+  const [confirming, setConfirming] = useState(false);
+  const spinner = (
+    <Loader2
+      className="size-4 animate-spin motion-reduce:animate-none"
+      aria-hidden="true"
+    />
+  );
+  return (
+    <QueryState
+      q={q}
+      skeleton={
+        <div className="h-48 animate-pulse rounded-2xl bg-line/60 motion-reduce:animate-none" />
+      }
+    >
       {(w) => {
-            const pending = norm(w.status) === "PENDING";
-            const rows = [
-                [
-                    t("merchant"),
-                    [w.merchant?.fullName, w.merchant?.email, w.merchant?.phone]
-                        .filter(Boolean)
-                        .join(" · "),
-                    false,
-                ],
-                [t("bank"), w.bankAccount?.bankName, false],
-                [t("holder"), w.bankAccount?.accountHolderName, false],
-                [t("account"), w.bankAccount?.accountNumber, true],
-                [t("iban"), w.bankAccount?.iban, true],
-                [t("branch"), w.bankAccount?.branchName, false],
-                [t("requestNotes"), w.notes, false],
-                [t("processedReason"), w.rejectionReason, false],
-            ];
-            return (<div className="space-y-5">
+        const pending = norm(w.status) === "PENDING";
+        const rows = [
+          [
+            t("merchant"),
+            [w.merchant?.fullName, w.merchant?.email, w.merchant?.phone]
+              .filter(Boolean)
+              .join(" · "),
+            false,
+          ],
+          [t("bank"), w.bankAccount?.bankName, false],
+          [t("holder"), w.bankAccount?.accountHolderName, false],
+          [t("account"), w.bankAccount?.accountNumber, true],
+          [t("iban"), w.bankAccount?.iban, true],
+          [t("branch"), w.bankAccount?.branchName, false],
+          [t("requestNotes"), w.notes, false],
+          [t("processedReason"), w.rejectionReason, false],
+        ];
+        return (
+          <div className="space-y-5">
             <div className="flex items-center justify-between gap-3">
-              <Money value={num(w.amount)} className="font-display text-3xl font-bold text-grove"/>
-              <StatusPill status={w.status}/>
+              <Money
+                value={num(w.amount)}
+                className="font-display text-3xl font-bold text-grove"
+              />
+              <StatusPill status={w.status} />
             </div>
             <dl className="divide-y divide-line rounded-xl border border-line text-sm">
               {rows
-                    .filter(([, v]) => v)
-                    .map(([k, v, mono]) => (<div key={k} className="flex justify-between gap-4 px-4 py-2.5">
+                .filter(([, v]) => v)
+                .map(([k, v, mono]) => (
+                  <div
+                    key={k}
+                    className="flex justify-between gap-4 px-4 py-2.5"
+                  >
                     <dt className="text-muted">{k}</dt>
-                    <dd className={`text-end font-medium ${mono ? "figure" : ""}`}>
+                    <dd
+                      className={`text-end font-medium ${mono ? "figure" : ""}`}
+                    >
                       {v}
                     </dd>
-                  </div>))}
+                  </div>
+                ))}
             </dl>
             {!w.bankAccount && <Alert tone="error">{t("noBank")}</Alert>}
 
-            {pending && !confirming && (<>
+            {pending && !confirming && (
+              <>
                 <p className="text-sm text-muted">{t("howTo")}</p>
-                <TextAreaField label={t("note")} hint={t("noteHint")} rows={3} value={note} onChange={(e) => setNote(e.target.value)}/>
+                <TextAreaField
+                  label={t("note")}
+                  hint={t("noteHint")}
+                  rows={3}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                />
                 <div className="flex flex-wrap justify-end gap-2">
-                  <button type="button" disabled={busy || note.trim().length < 5} onClick={async () => {
-                        if (await run(() => adminMutate("PUT", `/withdrawals/${id}/reject`, {
+                  <button
+                    type="button"
+                    disabled={busy || note.trim().length < 5}
+                    onClick={async () => {
+                      if (
+                        await run(() =>
+                          adminMutate("PUT", `/withdrawals/${id}/reject`, {
                             reason: note.trim(),
-                        })))
-                            onDone();
-                    }} className="btn btn-line text-pomegranate">
+                          }),
+                        )
+                      )
+                        onDone();
+                    }}
+                    className="btn btn-line text-pomegranate"
+                  >
                     {t("reject")}
                   </button>
-                  <button type="button" disabled={busy} onClick={() => setConfirming(true)} className="btn btn-solid">
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setConfirming(true)}
+                    className="btn btn-solid"
+                  >
                     {t("approve")}
                   </button>
                 </div>
-              </>)}
+              </>
+            )}
 
-            {pending && confirming && (<div className="space-y-4 rounded-xl border border-line bg-paper p-5">
+            {pending && confirming && (
+              <div className="space-y-4 rounded-xl border border-line bg-paper p-5">
                 <p className="font-medium">{t("confirmApproveTitle")}</p>
                 <p className="text-sm text-muted">{t("confirmApproveBody")}</p>
                 <div className="flex justify-end gap-2">
-                  <button type="button" disabled={busy} onClick={() => setConfirming(false)} className="btn btn-line">
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setConfirming(false)}
+                    className="btn btn-line"
+                  >
                     {ta("cancel")}
                   </button>
-                  <button type="button" disabled={busy} onClick={async () => {
-                        if (await run(() => adminMutate("PUT", `/withdrawals/${id}/approve`, {
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={async () => {
+                      if (
+                        await run(() =>
+                          adminMutate("PUT", `/withdrawals/${id}/approve`, {
                             adminNotes: note.trim() || undefined,
-                        })))
-                            onDone();
-                    }} className="btn btn-solid">
+                          }),
+                        )
+                      )
+                        onDone();
+                    }}
+                    className="btn btn-solid"
+                  >
                     {busy && spinner}
                     {t("approveConfirm")}
                   </button>
                 </div>
-              </div>)}
+              </div>
+            )}
 
             <div className="flex justify-end">
               <button type="button" onClick={onDone} className="btn btn-line">
                 {ta("close")}
               </button>
             </div>
-          </div>);
-        }}
-    </QueryState>);
+          </div>
+        );
+      }}
+    </QueryState>
+  );
 }
 function AdminWithdrawalsBody() {
-    const t = useT(dict);
-    const ta = useT(adminDict);
-    const { locale } = useLocale();
-    const act = useAdminAction();
-    const [tab, setTab] = useState(useSearchParams().get("tab") === "pending" ? "pending" : "all");
-    const [status, setStatus] = useState("");
-    const [page, setPage] = useState(1);
-    const [reviewing, setReviewing] = useState(null);
-    const stats = useAdminQuery("withdrawal-stats", "/withdrawals/stats");
-    const q = useAdminList("withdrawals", tab === "pending" ? "/withdrawals/pending" : "/withdrawals", page, tab === "all"
-        ? {
-            status: status
-                ? WITHDRAWAL_STATUS[status]
-                : undefined,
+  const t = useT(dict);
+  const ta = useT(adminDict);
+  const { locale } = useLocale();
+  const act = useAdminAction();
+  const [tab, setTab] = useState(
+    useSearchParams().get("tab") === "pending" ? "pending" : "all",
+  );
+  const [status, setStatus] = useState("");
+  const [page, setPage] = useState(1);
+  const [reviewing, setReviewing] = useState(null);
+  const stats = useAdminQuery("withdrawal-stats", "/withdrawals/stats");
+  const q = useAdminList(
+    "withdrawals",
+    tab === "pending" ? "/withdrawals/pending" : "/withdrawals",
+    page,
+    tab === "all"
+      ? {
+          status: status ? WITHDRAWAL_STATUS[status] : undefined,
         }
-        : {});
-    const tabBtn = (k, label) => (<button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => {
-            setTab(k);
-            setPage(1);
-        }} className={`rounded-full px-5 py-2 text-sm transition-colors ${tab === k
-            ? "bg-grove-soft font-medium text-grove ring-1 ring-grove/40"
-            : "text-muted hover:text-ink"}`}>
+      : {},
+  );
+  const tabBtn = (k, label) => (
+    <button
+      key={k}
+      type="button"
+      role="tab"
+      aria-selected={tab === k}
+      onClick={() => {
+        setTab(k);
+        setPage(1);
+      }}
+      className={`rounded-full px-5 py-2 text-sm transition-colors ${
+        tab === k
+          ? "bg-grove-soft font-medium text-grove ring-1 ring-grove/40"
+          : "text-muted hover:text-ink"
+      }`}
+    >
       {label}
-    </button>);
-    return (<div className="space-y-8">
-      <PageHead title={t("title")} sub={t("sub")}/>
+    </button>
+  );
+  return (
+    <div className="space-y-8">
+      <PageHead title={t("title")} sub={t("sub")} />
       {act.error && <Alert tone="error">{act.error}</Alert>}
 
-      <QueryState q={stats} skeleton={<div className="h-20 animate-pulse rounded-2xl bg-line/60 motion-reduce:animate-none"/>}>
-        {(s) => (<dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatCard label={t("pendingCount")} value={s.pending ?? 0} tone={s.pending ? "pomegranate" : "ink"}/>
-            <StatCard label={t("pendingAmount")} value={<Money value={Number(s.totalAmountPending) || 0}/>} tone="oil"/>
-            <StatCard label={t("completedCount")} value={s.completed ?? 0}/>
-            <StatCard label={t("completedAmount")} value={<Money value={Number(s.totalAmountCompleted) || 0}/>} tone="grove"/>
-          </dl>)}
+      <QueryState
+        q={stats}
+        skeleton={
+          <div className="h-20 animate-pulse rounded-2xl bg-line/60 motion-reduce:animate-none" />
+        }
+      >
+        {(s) => (
+          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <StatCard
+              label={t("pendingCount")}
+              value={s.pending ?? 0}
+              tone={s.pending ? "pomegranate" : "ink"}
+            />
+            <StatCard
+              label={t("pendingAmount")}
+              value={<Money value={Number(s.totalAmountPending) || 0} />}
+              tone="oil"
+            />
+            <StatCard label={t("completedCount")} value={s.completed ?? 0} />
+            <StatCard
+              label={t("completedAmount")}
+              value={<Money value={Number(s.totalAmountCompleted) || 0} />}
+              tone="grove"
+            />
+          </dl>
+        )}
       </QueryState>
 
       <div>
-        <div role="tablist" className="mb-5 inline-flex gap-1 rounded-full border border-line bg-surface p-1">
+        <div
+          role="tablist"
+          className="mb-5 inline-flex gap-1 rounded-full border border-line bg-surface p-1"
+        >
           {tabBtn("all", t("tabAll"))}
           {tabBtn("pending", t("tabPending"))}
         </div>
-        {tab === "all" && (<FilterBar>
-            <SelectFilter label={ta("status")} value={status} onChange={(v) => {
+        {tab === "all" && (
+          <FilterBar>
+            <SelectFilter
+              label={ta("status")}
+              value={status}
+              onChange={(v) => {
                 setStatus(v);
                 setPage(1);
-            }} options={[
+              }}
+              options={[
                 { value: "", label: ta("all") },
                 { value: "PENDING", label: t("PENDING") },
                 { value: "PROCESSING", label: t("PROCESSING") },
                 { value: "COMPLETED", label: t("COMPLETED") },
                 { value: "REJECTED", label: t("REJECTED") },
-            ]}/>
-          </FilterBar>)}
-        <QueryState q={q} isEmpty={(d) => d.items.length === 0} empty={<p className="py-8 text-center text-muted">{ta("empty")}</p>}>
-          {(d) => (<>
-              <DataTable caption={t("title")} rows={d.items} rowKey={(w) => w.id} columns={[
-                {
+              ]}
+            />
+          </FilterBar>
+        )}
+        <QueryState
+          q={q}
+          isEmpty={(d) => d.items.length === 0}
+          empty={<p className="py-8 text-center text-muted">{ta("empty")}</p>}
+        >
+          {(d) => (
+            <>
+              <DataTable
+                caption={t("title")}
+                rows={d.items}
+                rowKey={(w) => w.id}
+                columns={[
+                  {
                     key: "m",
                     header: t("colMerchant"),
-                    cell: (w) => (<>
+                    cell: (w) => (
+                      <>
                         <p className="font-medium">
                           {w.merchant?.fullName ?? "—"}
                         </p>
                         <p className="text-xs text-muted">
                           {w.merchant?.email}
                         </p>
-                      </>),
-                },
-                {
+                      </>
+                    ),
+                  },
+                  {
                     key: "a",
                     header: t("colAmount"),
-                    cell: (w) => (<Money value={num(w.amount)} className="font-bold"/>),
-                },
-                {
+                    cell: (w) => (
+                      <Money value={num(w.amount)} className="font-bold" />
+                    ),
+                  },
+                  {
                     key: "s",
                     header: ta("status"),
-                    cell: (w) => <StatusPill status={w.status}/>,
-                },
-                {
+                    cell: (w) => <StatusPill status={w.status} />,
+                  },
+                  {
                     key: "r",
                     header: t("colRequested"),
                     cell: (w) => fmtDate(w.createdAt, locale),
-                },
-                {
+                  },
+                  {
                     key: "p",
                     header: t("colProcessed"),
-                    cell: (w) => w.processedAt ? fmtDate(w.processedAt, locale) : "—",
-                },
-                {
+                    cell: (w) =>
+                      w.processedAt ? fmtDate(w.processedAt, locale) : "—",
+                  },
+                  {
                     key: "x",
                     header: ta("actions"),
-                    cell: (w) => (<button type="button" onClick={() => setReviewing(w.id)} className="btn btn-line h-8 px-3 text-xs">
+                    cell: (w) => (
+                      <button
+                        type="button"
+                        onClick={() => setReviewing(w.id)}
+                        className="btn btn-line h-8 px-3 text-xs"
+                      >
                         {norm(w.status) === "PENDING"
-                            ? t("review")
-                            : ta("view")}
-                      </button>),
-                },
-            ]}/>
-              <PageNav page={d.page} totalPages={d.totalPages} onPage={setPage}/>
-            </>)}
+                          ? t("review")
+                          : ta("view")}
+                      </button>
+                    ),
+                  },
+                ]}
+              />
+              <PageNav
+                page={d.page}
+                totalPages={d.totalPages}
+                onPage={setPage}
+              />
+            </>
+          )}
         </QueryState>
       </div>
 
-      <Dialog open={!!reviewing} title={t("reviewTitle")} onClose={() => !act.busy && setReviewing(null)} busy={act.busy} wide>
-        {reviewing && (<Review id={reviewing} run={act.run} busy={act.busy} onDone={() => setReviewing(null)}/>)}
+      <Dialog
+        open={!!reviewing}
+        title={t("reviewTitle")}
+        onClose={() => !act.busy && setReviewing(null)}
+        busy={act.busy}
+        wide
+      >
+        {reviewing && (
+          <Review
+            id={reviewing}
+            run={act.run}
+            busy={act.busy}
+            onDone={() => setReviewing(null)}
+          />
+        )}
       </Dialog>
-    </div>);
+    </div>
+  );
 }
 export default withSuspense(AdminWithdrawalsBody);

@@ -8,66 +8,102 @@ import { num } from "../product-format";
 import ActionPanel from "./ProductActionPanel";
 import dict from "./detail.translations";
 import { useAuctionSocket } from "./use-auction-socket";
-export default function AuctionBox({ id, merchantId, unit, available, startPrice, currentBid, endAt, ended, }) {
-    const t = useT(dict);
-    const [bid, setBid] = useState(currentBid);
-    const [total, setTotal] = useState(null);
-    const [closed, setClosed] = useState(ended);
-    const live = useAuctionSocket(id, !closed, {
-        onBid: (u) => {
-            if (u.currentBid !== undefined)
-                setBid(num(u.currentBid));
-            else if (u.amount !== undefined)
-                setBid(num(u.amount));
-            if (u.totalBids !== undefined)
-                setTotal(num(u.totalBids));
-        },
-        onClosed: () => setClosed(true),
-    });
-    useEffect(() => {
-        if (closed || !endAt)
-            return;
-        const end = new Date(endAt).getTime();
-        const check = () => {
-            if (Date.now() >= end)
-                setClosed(true);
-        };
-        check();
-        const timer = setInterval(check, 1000);
-        return () => clearInterval(timer);
-    }, [endAt, closed]);
-    const shown = bid ?? startPrice;
-    return (<section className="rounded-3xl border border-pomegranate/20 bg-surface p-5 shadow-sm sm:p-6">
+export default function AuctionBox({
+  id,
+  merchantId,
+  unit,
+  available,
+  startPrice,
+  currentBid,
+  endAt,
+  ended,
+}) {
+  const t = useT(dict);
+  const [bid, setBid] = useState(currentBid);
+  const [total, setTotal] = useState(null);
+  const [closed, setClosed] = useState(ended);
+  const live = useAuctionSocket(id, !closed, {
+    onBid: (u) => {
+      if (u.currentBid !== undefined)
+        setBid(num(u.currentBid));
+      else if (u.amount !== undefined) setBid(num(u.amount));
+      if (u.totalBids !== undefined) setTotal(num(u.totalBids));
+    },
+    onClosed: () => setClosed(true),
+  });
+  useEffect(() => {
+    if (closed || !endAt) return;
+    const end = new Date(endAt).getTime();
+    const check = () => {
+      if (Date.now() >= end) setClosed(true);
+    };
+    check();
+    const timer = setInterval(check, 1000);
+    return () => clearInterval(timer);
+  }, [endAt, closed]);
+  const shown = bid ?? startPrice;
+  return (
+    <section className="rounded-3xl border border-pomegranate/20 bg-surface p-5 shadow-sm sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted">
           {bid !== null ? t("currentBid") : t("startPrice")}
         </p>
-        {live && (<span className="inline-flex items-center gap-2 text-xs font-medium text-pomegranate">
-            <span className="size-2 rounded-full bg-pomegranate motion-safe:animate-pulse" aria-hidden="true"/>
+        {live && (
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-pomegranate">
+            <span
+              className="size-2 rounded-full bg-pomegranate motion-safe:animate-pulse"
+              aria-hidden="true"
+            />
             {t("live")}
-          </span>)}
+          </span>
+        )}
       </div>
-      <p key={shown ?? "none"} className="font-display text-4xl font-bold text-pomegranate motion-safe:animate-bump sm:text-5xl">
-        <Money value={shown}/>
+      <p
+        key={shown ?? "none"}
+        className="font-display text-4xl font-bold text-pomegranate motion-safe:animate-bump sm:text-5xl"
+      >
+        <Money value={shown} />
       </p>
       <p className="mt-2 text-sm text-muted">
-        {bid !== null && startPrice !== null && (<>
-            {t("startPrice")}: <Money value={startPrice} className="text-ink"/>
-          </>)}
-        {total !== null && total > 0 && (<span className="ms-3">{t("bidsCount", { n: total })}</span>)}
+        {bid !== null && startPrice !== null && (
+          <>
+            {t("startPrice")}: <Money value={startPrice} className="text-ink" />
+          </>
+        )}
+        {total !== null && total > 0 && (
+          <span className="ms-3">{t("bidsCount", { n: total })}</span>
+        )}
       </p>
 
-      {endAt && (<div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl bg-pomegranate/10 p-4 text-pomegranate">
-          <Clock className="size-4" aria-hidden="true"/>
-          {closed ? (<span className="font-medium">{t("ended")}</span>) : (<>
+      {endAt && (
+        <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl bg-pomegranate/10 p-4 text-pomegranate">
+          <Clock className="size-4" aria-hidden="true" />
+          {closed ? (
+            <span className="font-medium">{t("ended")}</span>
+          ) : (
+            <>
               <span className="text-sm">{t("endsIn")}</span>
-              <Countdown endAt={endAt} className="font-medium"/>
-            </>)}
-        </div>)}
+              <Countdown endAt={endAt} className="font-medium" />
+            </>
+          )}
+        </div>
+      )}
 
-      {!closed && (<div className="mt-6 border-t border-line pt-6">
-          <ActionPanel id={id} merchantId={merchantId} auction unit={unit} available={available} unitPrice={null} floor={shown}
-        floorStrict={bid !== null} onBidPlaced={(n) => setBid(n)}/>
-        </div>)}
-    </section>);
+      {!closed && (
+        <div className="mt-6 border-t border-line pt-6">
+          <ActionPanel
+            id={id}
+            merchantId={merchantId}
+            auction
+            unit={unit}
+            available={available}
+            unitPrice={null}
+            floor={shown}
+            floorStrict={bid !== null}
+            onBidPlaced={(n) => setBid(n)}
+          />
+        </div>
+      )}
+    </section>
+  );
 }

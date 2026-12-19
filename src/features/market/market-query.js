@@ -1,51 +1,57 @@
 import { SALE_METHOD } from "@/lib/enums";
 import { UNITS } from "./market-constants";
 export const PAGE_SIZE = 12;
-export const FILTER_KEYS = ["categoryId", "saleMethod", "priceMin", "priceMax", "location", "unit"];
-export const isMethod = (value, method) => (value ?? "").toLowerCase() === String(method).toLowerCase();
+export const FILTER_KEYS = [
+  "categoryId",
+  "saleMethod",
+  "priceMin",
+  "priceMax",
+  "location",
+  "unit",
+];
+export const isMethod = (value, method) =>
+  (value ?? "").toLowerCase() === String(method).toLowerCase();
 const one = (v) => (Array.isArray(v) ? v[0] : v)?.trim() || undefined;
 const atLeastOne = (v) => {
-    const n = Number(v);
-    return v && Number.isFinite(n) && n >= 1 ? n : undefined;
+  const n = Number(v);
+  return v && Number.isFinite(n) && n >= 1 ? n : undefined;
 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export function parseQuery(sp) {
-    const method = one(sp.saleMethod);
-    const categoryId = one(sp.categoryId);
-    const unit = one(sp.unit)?.toLowerCase();
-    const priceMin = atLeastOne(one(sp.priceMin));
-    let priceMax = atLeastOne(one(sp.priceMax));
-    if (priceMin !== undefined && priceMax !== undefined && priceMax < priceMin)
-        priceMax = undefined;
-    return {
-        q: one(sp.q)?.slice(0, 100),
-        categoryId: categoryId && UUID.test(categoryId) ? categoryId : undefined,
-        saleMethod: isMethod(method, SALE_METHOD.FIXED)
-            ? SALE_METHOD.FIXED
-            : isMethod(method, SALE_METHOD.AUCTION)
-                ? SALE_METHOD.AUCTION
-                : undefined,
-        priceMin,
-        priceMax,
-        location: one(sp.location)?.slice(0, 150),
-        unit: unit && UNITS.includes(unit) ? unit : undefined,
-        page: Math.floor(atLeastOne(one(sp.page)) ?? 1),
-    };
+  const method = one(sp.saleMethod);
+  const categoryId = one(sp.categoryId);
+  const unit = one(sp.unit)?.toLowerCase();
+  const priceMin = atLeastOne(one(sp.priceMin));
+  let priceMax = atLeastOne(one(sp.priceMax));
+  if (priceMin !== undefined && priceMax !== undefined && priceMax < priceMin)
+    priceMax = undefined;
+  return {
+    q: one(sp.q)?.slice(0, 100),
+    categoryId: categoryId && UUID.test(categoryId) ? categoryId : undefined,
+    saleMethod: isMethod(method, SALE_METHOD.FIXED)
+      ? SALE_METHOD.FIXED
+      : isMethod(method, SALE_METHOD.AUCTION)
+        ? SALE_METHOD.AUCTION
+        : undefined,
+    priceMin,
+    priceMax,
+    location: one(sp.location)?.slice(0, 150),
+    unit: unit && UNITS.includes(unit) ? unit : undefined,
+    page: Math.floor(atLeastOne(one(sp.page)) ?? 1),
+  };
 }
 const KEYS = ["q", ...FILTER_KEYS];
 export function buildParams(q, page = q.page) {
-    const p = new URLSearchParams();
-    for (const k of KEYS) {
-        const v = q[k];
-        if (v !== undefined && v !== "")
-            p.set(k, String(v));
-    }
-    if (page && page > 1)
-        p.set("page", String(page));
-    return p;
+  const p = new URLSearchParams();
+  for (const k of KEYS) {
+    const v = q[k];
+    if (v !== undefined && v !== "") p.set(k, String(v));
+  }
+  if (page && page > 1) p.set("page", String(page));
+  return p;
 }
 export function marketHref(q, page = 1) {
-    const s = buildParams(q, page).toString();
-    return s ? `/market?${s}` : "/market";
+  const s = buildParams(q, page).toString();
+  return s ? `/market?${s}` : "/market";
 }
 export const hasFilters = (q) => FILTER_KEYS.some((k) => q[k] !== undefined);
